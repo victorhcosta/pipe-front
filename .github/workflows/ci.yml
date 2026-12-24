@@ -13,8 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: corepack enable
-      - run: npm install -g pnpm@10.13.0 --force
+      - run: corepack enable pnpm@10.13.0
       - run: pnpm install --frozen-lockfile
       - run: node .github/scripts/node-workspace.cjs run lint pnpm
       - run: node .github/scripts/node-workspace.cjs run test pnpm
