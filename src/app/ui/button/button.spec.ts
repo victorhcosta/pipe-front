@@ -3,7 +3,6 @@ import { TestBed } from '@angular/core/testing';
 import { BrowserTestingModule, platformBrowserTesting } from '@angular/platform-browser/testing';
 import { render, screen, fireEvent } from '@testing-library/angular';
 import { LucideAngularModule, Save } from 'lucide-angular';
-import '@testing-library/jest-dom';
 import { DemoButton } from './button.component';
 
 TestBed.initTestEnvironment(BrowserTestingModule, platformBrowserTesting());
@@ -24,7 +23,7 @@ describe('DemoButton (render)', () => {
       },
     });
     const button = screen.getByRole('button', { name: 'Candidatar-se' });
-    expect(button).toBeInTheDocument();
+    expect(button).toBeTruthy();
   });
 
   it('renderiza o ícone quando fornecido', async () => {
@@ -38,7 +37,7 @@ describe('DemoButton (render)', () => {
       },
     });
     const button = screen.getByRole('button', { name: /salvar/i });
-    expect(button.querySelector('lucide-angular')).toBeInTheDocument();
+    expect(button.querySelector('lucide-angular')).not.toBeNull();
   });
 
   it('não renderiza ícone quando não fornecido', async () => {
@@ -66,8 +65,8 @@ describe('DemoButton (render)', () => {
       },
     });
     const button = screen.getByRole('button', { name: 'Arquivado' });
-    expect(button).toBeDisabled();
-    expect(button).toHaveAttribute('aria-disabled', 'true');
+    expect(button.disabled).toBe(true);
+    expect(button.getAttribute('aria-disabled')).toBe('true');
   });
 
   it('emite o evento click ao clicar', async () => {
