@@ -9,12 +9,13 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 ## Angular Best Practices
 
 - Always use standalone components over NgModules
-- Must NOT set `standalone: true` inside Angular decorators. It is the default in Angular v20+.
+- Must NOT set `standalone: true` inside Angular decorators. It's the the default in Angular v20+.
 - Do NOT set `changeDetection: ChangeDetectionStrategy.OnPush` explicitly. `OnPush` is the default in Angular v22+.
 - Use signals for state management
 - Implement lazy loading for feature routes
-- Do NOT use `@HostBinding` and `@HostListener` decorators. Put host bindings inside the `host` object of the `@Component` or `@Directive` decorator instead.
-- Use `NgOptimizedImage` for all static images. It does not work for inline base64 images.
+- Do NOT use the `@HostBinding` and `@HostListener` decorators. Put host bindings inside the `host` object of the `@Component` or `@Directive` decorator instead
+- Use `NgOptimizedImage` for all static images.
+  - `NgOptimizedImage` does not work for inline base64 images.
 
 ## Accessibility Requirements
 
@@ -31,9 +32,9 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Prefer inline templates for small components
 - Prefer Signal Forms (`@angular/forms/signals`) for new forms. They are stable in Angular v22+ and provide signal-based state, type-safe field access, and schema-based validation.
 - When not using Signal Forms, prefer Reactive forms over Template-driven ones.
-- Do NOT use `ngClass`; use `class` bindings instead.
-- Do NOT use `ngStyle`; use `style` bindings instead.
-- Do NOT import `CommonModule`; import only the directives and pipes the template uses, such as `AsyncPipe` or `DatePipe`.
+- Do NOT use `ngClass`, use `class` bindings instead.
+- Do NOT use `ngStyle`, use `style` bindings instead.
+- Do NOT import `CommonModule`, import only the directives and pipes the template uses, such as `AsyncPipe` or `DatePipe`.
 - When using external templates/styles, use paths relative to the component TS file.
 
 ## State Management
@@ -41,7 +42,7 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Use signals for local component state
 - Use `computed()` for derived state
 - Keep state transformations pure and predictable
-- Do NOT mutate signals; use `update` or `set` instead.
+- Do NOT use `mutate` on signals, use `update` or `set` instead
 
 ## Templates
 
