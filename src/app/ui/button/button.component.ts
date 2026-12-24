@@ -85,7 +85,7 @@ export class DemoButton {
       accent: 'bg-accent text-accent-foreground border-accent hover:bg-accent-hover',
       outline: 'border-border-strong bg-surface text-foreground hover:bg-surface-hover',
     };
-    return `${base} ${variants[this.variant] ?? variants.outline}`;
+    return `${base} ${variants[this.variant] ?? variants['outline']}`;
   });
 
   onClick(): void {
