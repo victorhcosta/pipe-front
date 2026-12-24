@@ -1,11 +1,9 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { TestBed } from '@angular/core/testing';
-import { BrowserTestingModule, platformBrowserTesting } from '@angular/platform-browser/testing';
+
 import { render, screen, fireEvent } from '@testing-library/angular';
 import { LucideAngularModule, Save } from 'lucide-angular';
 import { DemoButton } from './button.component';
-
-TestBed.initTestEnvironment(BrowserTestingModule, platformBrowserTesting());
 
 beforeEach(() => {
   TestBed.resetTestingModule();
