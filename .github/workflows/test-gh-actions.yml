@@ -1,0 +1,13 @@
+name: Test workflow
+
+on:
+  push:
+    branches: [chore/fix-merge-order]
+  pull_request:
+    branches: [chore/fix-merge-order]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "hello from github actions"
