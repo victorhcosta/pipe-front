@@ -1,0 +1,23 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-merge-conflict
+      - id: check-added-large-files
+      - id: check-yaml
+
+  - repo: local
+    hooks:
+      - id: angular-lint
+        name: Angular lint
+        entry: node .github/scripts/node-workspace.cjs run lint pnpm
+        language: system
+        pass_filenames: false
+
+      - id: angular-test
+        name: Angular test
+        entry: node .github/scripts/node-workspace.cjs run test pnpm
+        language: system
+        pass_filenames: false
