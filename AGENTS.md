@@ -57,3 +57,9 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Use the `providedIn: 'root'` option for singleton services
 - Prefer the `@Service` decorator over `@Injectable({providedIn: 'root'})` for new singleton services (Angular v22+)
 - Use the `inject()` function instead of constructor injection
+
+## Pull Request Reviews
+
+- O agente NUNCA deve fazer auto-aprove (approve) de Pull Requests, mesmo quando estiver executando ações sob a conta do usuário. A aprovação de PRs é de responsabilidade exclusiva do usuário.
+- O agente pode abrir PRs, commitar branches e configurar proteções de branch, mas não deve executar `gh pr approve`, `gh pr merge --admin` ou qualquer ação que substitua a aprovação humana de um PR.
+- Se um PR exigir aprovação para ser mergeado (branch protection rules), o usuário deve aprová-lo manualmente na interface do GitHub.
