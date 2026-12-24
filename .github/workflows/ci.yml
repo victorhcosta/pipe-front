@@ -16,7 +16,7 @@ jobs:
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
         env:
-          PNPM_IGNORE_SCRIPTS: false
+          PNPM_CONFIG_IGNORE_SCRIPTS: false
       - run: node .github/scripts/node-workspace.cjs run lint pnpm
       - run: node .github/scripts/node-workspace.cjs run test pnpm
       - run: node .github/scripts/node-workspace.cjs run build pnpm
