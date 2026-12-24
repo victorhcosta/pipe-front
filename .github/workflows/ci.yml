@@ -14,7 +14,8 @@ jobs:
         with:
           node-version: 22
       - run: corepack enable
-      - run: pnpm install --ignore-scripts=false
+      - run: yes | pnpm approve-builds @parcel/watcher esbuild lmdb msgpackr-extract 2>/dev/null || true
+      - run: pnpm install --frozen-lockfile
       - run: node .github/scripts/node-workspace.cjs run lint pnpm
       - run: node .github/scripts/node-workspace.cjs run test pnpm
       - run: node .github/scripts/node-workspace.cjs run build pnpm
