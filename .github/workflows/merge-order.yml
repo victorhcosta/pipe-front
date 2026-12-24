@@ -7,7 +7,7 @@ on:
     types: [submitted]
 
 jobs:
-  check-order:
+  "Enforce merge order / check-order":
     runs-on: ubuntu-latest
     steps:
       - name: Validate merge order
