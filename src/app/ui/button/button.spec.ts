@@ -64,7 +64,7 @@ describe('DemoButton (render)', () => {
         icon: null,
       },
     });
-    const button = screen.getByRole('button', { name: 'Arquivado' });
+    const button = screen.getByRole('button', { name: 'Arquivado' }) as HTMLButtonElement;
     expect(button.disabled).toBe(true);
     expect(button.getAttribute('aria-disabled')).toBe('true');
   });
