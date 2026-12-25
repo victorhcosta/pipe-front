@@ -41,9 +41,9 @@ describe("BeaconComponent", () => {
 		const { container } = await setup();
 
 		const root = container.querySelector("span");
-		expect(root).toBeInTheDocument();
+		expect(root).toBeTruthy();
 		const dot = root?.querySelector("span.bg-primary");
-		expect(dot).toBeInTheDocument();
+		expect(dot).toBeTruthy();
 		expect(dot?.className).toContain("size-2");
 		expect(dot?.className).toContain("rounded-full");
 	});
@@ -65,7 +65,7 @@ describe("BeaconComponent", () => {
 		const { container } = await setup({ size: "sm", color: "neutral" });
 
 		const dot = container.querySelector("span.bg-neutral-500");
-		expect(dot).toBeInTheDocument();
+		expect(dot).toBeTruthy();
 		expect(dot?.className).toContain("size-1.5");
 	});
 
@@ -94,7 +94,7 @@ describe("BeaconComponent", () => {
 		});
 
 		const root = container.querySelector("span");
-		expect(root).not.toHaveAttribute("aria-hidden");
-		expect(screen.getByText("2 novas notificações")).toBeInTheDocument();
+		expect(root.getAttribute("aria-hidden")).toBeNull();
+		expect(screen.getByText("2 novas notificações")).toBeTruthy();
 	});
 });

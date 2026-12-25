@@ -50,14 +50,14 @@ describe("BadgeComponent", () => {
 		const root = container.querySelector("span");
 		expect(root).toHaveTextContent("Ativa");
 		expect(root?.className).toContain("rounded-full");
-		expect(screen.queryByRole("button")).not.toBeInTheDocument();
+		expect(screen.queryByRole("button")).toBeNull();
 	});
 
 	it("should render a decorative dot when dot is true", async () => {
 		const { container } = await setup({ dot: true });
 
 		const dot = container.querySelector('span[aria-hidden="true"]');
-		expect(dot).toBeInTheDocument();
+		expect(dot).toBeTruthy();
 		expect(dot?.className).toContain("size-1.5");
 	});
 
@@ -81,7 +81,7 @@ describe("BadgeComponent", () => {
 		await setup({ element: "a", href: "/vagas", children: "Vagas" });
 
 		const link = screen.getByRole("link", { name: "Vagas" });
-		expect(link).toHaveAttribute("href", "/vagas");
+		expect(link.getAttribute("href")).toBe("/vagas");
 	});
 
 	it("should render a button when as is button", async () => {
@@ -89,7 +89,7 @@ describe("BadgeComponent", () => {
 
 		expect(
 			screen.getByRole("button", { name: "Filtrar" }),
-		).toBeInTheDocument();
+		).toBeTruthy();
 	});
 
 	it("should disable the interactive button when disabled is true", async () => {
@@ -99,14 +99,16 @@ describe("BadgeComponent", () => {
 			disabled: true,
 		});
 
-		expect(screen.getByRole("button", { name: "Filtrar" })).toBeDisabled();
+		expect(screen.getByRole("button", { name: "Filtrar" }).disabled).toBe(
+			true,
+		);
 	});
 
 	it("should render a decorative icon when icon is provided", async () => {
 		const { container } = await setup({ icon: "check", children: "Feito" });
 
 		const icon = container.querySelector("svg");
-		expect(icon).toHaveAttribute("aria-hidden", "true");
+		expect(icon.getAttribute("aria-hidden")).toBe("true");
 	});
 
 	it("should apply solid danger color classes when type is danger and appearance is solid", async () => {

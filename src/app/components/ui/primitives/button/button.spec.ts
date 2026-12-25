@@ -47,7 +47,7 @@ describe("ButtonComponent", () => {
 	it("should render the button with the default label when no label is provided", async () => {
 		await setup();
 
-		expect(screen.getByRole("button", { name: "Button" })).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: "Button" })).toBeTruthy();
 	});
 
 	it("should render the button with the custom label when label is provided", async () => {
@@ -55,55 +55,59 @@ describe("ButtonComponent", () => {
 
 		expect(
 			screen.getByRole("button", { name: "Salvar perfil" }),
-		).toBeInTheDocument();
+		).toBeTruthy();
 	});
 
 	it("should apply disabled attribute when disabled is true", async () => {
 		await setup({ label: "Desativado", disabled: true });
 
-		expect(screen.getByRole("button", { name: "Desativado" })).toBeDisabled();
+		expect(screen.getByRole("button", { name: "Desativado" }).disabled).toBe(
+			true,
+		);
 	});
 
 	it("shouldn't apply disabled attribute when disabled is false", async () => {
 		await setup({ label: "Ativado", disabled: false });
 
 		expect(
-			screen.getByRole("button", { name: "Ativado" }),
-		).not.toBeDisabled();
+			screen.getByRole("button", { name: "Ativado" }).disabled,
+		).toBe(false);
 	});
 
 	it("should set aria-busy to true when loading is true", async () => {
 		await setup({ label: "Carregando", loading: true });
 
 		expect(
-			screen.getByRole("button", { name: /Carregando/ }),
-		).toHaveAttribute("aria-busy", "true");
+			screen.getByRole("button", { name: /Carregando/ }).getAttribute(
+				"aria-busy",
+			),
+		).toBe("true");
 	});
 
 	it("shouldn't set aria-busy when loading is false", async () => {
 		await setup({ label: "Pronto", loading: false });
 
 		expect(
-			screen.getByRole("button", { name: "Pronto" }),
-		).not.toHaveAttribute("aria-busy");
+			screen.getByRole("button", { name: "Pronto" }).getAttribute(
+				"aria-busy",
+			),
+		).toBeNull();
 	});
 
 	it("should set type attribute to submit when type is submit", async () => {
 		await setup({ label: "Enviar", type: "submit" });
 
-		expect(screen.getByRole("button", { name: "Enviar" })).toHaveAttribute(
-			"type",
-			"submit",
-		);
+		expect(
+			screen.getByRole("button", { name: "Enviar" }).getAttribute("type"),
+		).toBe("submit");
 	});
 
 	it("should render an anchor when element is a", async () => {
 		await setup({ element: "a", href: "/goals", label: "Metas" });
 
-		expect(screen.getByRole("link", { name: "Metas" })).toHaveAttribute(
-			"href",
-			"/goals",
-		);
+		expect(
+			screen.getByRole("link", { name: "Metas" }).getAttribute("href"),
+		).toBe("/goals");
 	});
 
 	it("should emit click output when the button is clicked", async () => {

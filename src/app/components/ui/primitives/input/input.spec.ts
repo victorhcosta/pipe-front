@@ -64,28 +64,27 @@ describe("InputComponent", () => {
 		await setup({ label: "Nome completo" });
 
 		const input = screen.getByLabelText("Nome completo");
-		expect(input).toBeInTheDocument();
-		expect(input).toHaveAttribute("type", "text");
+		expect(input).toBeTruthy();
+		expect(input.getAttribute("type")).toBe("text");
 	});
 
 	it("should render an input with the provided native type when type is email", async () => {
 		await setup({ label: "E-mail", type: "email" });
 
-		expect(screen.getByLabelText("E-mail")).toHaveAttribute("type", "email");
+		expect(screen.getByLabelText("E-mail").getAttribute("type")).toBe("email");
 	});
 
 	it("should render the description text when description is provided", async () => {
 		await setup({ label: "Empresa", description: "Nome da empresa" });
 
-		expect(screen.getByText("Nome da empresa")).toBeInTheDocument();
+		expect(screen.getByText("Nome da empresa")).toBeTruthy();
 	});
 
 	it("should show the error and mark the input invalid when error is provided", async () => {
 		await setup({ label: "E-mail", error: "E-mail inválido" });
 
-		expect(screen.getByText("E-mail inválido")).toBeInTheDocument();
-		expect(screen.getByLabelText("E-mail")).toHaveAttribute(
-			"aria-invalid",
+		expect(screen.getByText("E-mail inválido")).toBeTruthy();
+		expect(screen.getByLabelText("E-mail").getAttribute("aria-invalid")).toBe(
 			"true",
 		);
 	});
@@ -93,13 +92,15 @@ describe("InputComponent", () => {
 	it("should disable the input when disabled is true", async () => {
 		await setup({ label: "Nome completo", disabled: true });
 
-		expect(screen.getByLabelText("Nome completo")).toBeDisabled();
+		expect(screen.getByLabelText("Nome completo").disabled).toBe(true);
 	});
 
 	it("should render the input as readonly when readonly is true", async () => {
 		await setup({ label: "Nome completo", readonly: true });
 
-		expect(screen.getByLabelText("Nome completo")).toHaveAttribute("readonly");
+		expect(
+			screen.getByLabelText("Nome completo").getAttribute("readonly"),
+		).toBeTruthy();
 	});
 
 	it("should toggle password visibility when the visibility button is clicked", async () => {
@@ -111,13 +112,13 @@ describe("InputComponent", () => {
 		});
 
 		const input = screen.getByLabelText("Senha");
-		expect(input).toHaveAttribute("type", "password");
+		expect(input.getAttribute("type")).toBe("password");
 
 		await user.click(screen.getByRole("button", { name: "Mostrar senha" }));
-		expect(input).toHaveAttribute("type", "text");
+		expect(input.getAttribute("type")).toBe("text");
 		expect(
 			screen.getByRole("button", { name: "Ocultar senha" }),
-		).toBeInTheDocument();
+		).toBeTruthy();
 	});
 
 	it("should emit the typed value when the user types in the input", async () => {

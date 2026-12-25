@@ -42,17 +42,17 @@ describe("InputOtpComponent", () => {
 
 		expect(
 			screen.getByRole("group", { name: "Código de verificação" }),
-		).toBeInTheDocument();
+		).toBeTruthy();
 		expect(screen.getAllByRole("textbox")).toHaveLength(6);
-		expect(screen.getByLabelText("Digit 1 of 6")).toBeInTheDocument();
-		expect(screen.getByLabelText("Digit 6 of 6")).toBeInTheDocument();
+		expect(screen.getByLabelText("Digit 1 of 6")).toBeTruthy();
+		expect(screen.getByLabelText("Digit 6 of 6")).toBeTruthy();
 	});
 
 	it("should render four cells when length is four", async () => {
 		await setup({ length: 4 });
 
 		expect(screen.getAllByRole("textbox")).toHaveLength(4);
-		expect(screen.getByLabelText("Digit 4 of 4")).toBeInTheDocument();
+		expect(screen.getByLabelText("Digit 4 of 4")).toBeTruthy();
 	});
 
 	it("should apply compact dimensions when size is sm", async () => {
@@ -119,8 +119,8 @@ describe("InputOtpComponent", () => {
 		await setup({ error: true });
 
 		const group = screen.getByRole("group", { name: "Código de verificação" });
-		expect(group).toHaveAttribute("aria-invalid", "true");
-		expect(group).toHaveAttribute("aria-describedby");
+		expect(group.getAttribute("aria-invalid")).toBe("true");
+		expect(group.getAttribute("aria-describedby")).toBeTruthy();
 		expect(screen.getByRole("alert")).toHaveTextContent("Código inválido");
 	});
 
@@ -129,8 +129,8 @@ describe("InputOtpComponent", () => {
 
 		const inputs = screen.getAllByRole("textbox");
 		inputs.forEach((input) => {
-			expect(input).toBeDisabled();
-			expect(input).toHaveAttribute("aria-disabled", "true");
+			expect(input.disabled).toBe(true);
+			expect(input.getAttribute("aria-disabled")).toBe("true");
 		});
 	});
 

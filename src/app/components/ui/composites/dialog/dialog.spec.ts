@@ -41,7 +41,7 @@ describe("DialogComponent", () => {
 	it("should render nothing when open is false", async () => {
 		await setup({ open: false });
 
-		expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+		expect(screen.queryByRole("dialog")).toBeNull();
 	});
 
 	it("should render a dialog with title and description when open is true", async () => {
@@ -51,7 +51,9 @@ describe("DialogComponent", () => {
 			description: "Revise os dados",
 		});
 
-		expect(screen.getByRole("dialog")).toHaveAttribute("aria-modal", "true");
+		expect(screen.getByRole("dialog").getAttribute("aria-modal")).toBe(
+			"true",
+		);
 		expect(screen.getByRole("dialog")).toHaveAccessibleName("Salvar alterações");
 		expect(screen.getByRole("dialog")).toHaveAccessibleDescription("Revise os dados");
 	});
@@ -59,13 +61,13 @@ describe("DialogComponent", () => {
 	it("should render an alertdialog when type is alert", async () => {
 		await setup({ open: true, type: "alert", title: "Excluir?" });
 
-		expect(screen.getByRole("alertdialog")).toBeInTheDocument();
+		expect(screen.getByRole("alertdialog")).toBeTruthy();
 	});
 
 	it("should set aria-busy when loading is true", async () => {
 		await setup({ open: true, title: "Enviando", loading: true });
 
-		expect(screen.getByRole("dialog")).toHaveAttribute("aria-busy", "true");
+		expect(screen.getByRole("dialog").getAttribute("aria-busy")).toBe("true");
 	});
 
 	it("should emit openChange false when the close button is clicked", async () => {
@@ -81,7 +83,7 @@ describe("DialogComponent", () => {
 	it("shouldn't render the close button when showClose is false", async () => {
 		await setup({ open: true, title: "Obrigatório", showClose: false });
 
-		expect(screen.queryByRole("button", { name: "Fechar" })).not.toBeInTheDocument();
+		expect(screen.queryByRole("button", { name: "Fechar" })).toBeNull();
 	});
 
 	it("should emit openChange false when Escape is pressed and closeOnEscape is true", async () => {

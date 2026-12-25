@@ -40,7 +40,7 @@ describe("CalloutComponent", () => {
 	it("should render the title when title is provided", async () => {
 		await setup({ title: "Título do aviso", body: "Corpo" });
 
-		expect(screen.getByText("Título do aviso")).toBeInTheDocument();
+		expect(screen.getByText("Título do aviso")).toBeTruthy();
 	});
 
 	it("shouldn't render a title element when title is empty", async () => {
@@ -58,13 +58,13 @@ describe("CalloutComponent", () => {
 	it("should render the dismiss button when dismissible is true", async () => {
 		await setup({ type: "warning", dismissible: true });
 
-		expect(screen.getByRole("button", { name: "Dismiss warning" })).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: "Dismiss warning" })).toBeTruthy();
 	});
 
 	it("shouldn't render the dismiss button when dismissible is false", async () => {
 		await setup({ dismissible: false });
 
-		expect(screen.queryByRole("button")).not.toBeInTheDocument();
+		expect(screen.queryByRole("button")).toBeNull();
 	});
 
 	it("should emit onDismiss when the dismiss button is clicked", async () => {
@@ -81,6 +81,6 @@ describe("CalloutComponent", () => {
 		const { container } = await setup({ type: "success" });
 
 		const icon = container.querySelector('[aria-hidden="true"]');
-		expect(icon).toBeInTheDocument();
+		expect(icon).toBeTruthy();
 	});
 });

@@ -43,7 +43,7 @@ describe("KbdComponent", () => {
 		await setup();
 
 		const kbd = screen.getByText("K").closest("kbd");
-		expect(kbd).toBeInTheDocument();
+		expect(kbd).toBeTruthy();
 		expect(kbd?.className).toContain("border-border");
 		expect(kbd?.className).toContain("bg-surface");
 		expect(kbd?.className).toContain("shadow-sm");
@@ -56,10 +56,10 @@ describe("KbdComponent", () => {
 		});
 
 		const root = container.querySelector("kbd");
-		expect(root).toHaveAttribute("aria-label", "Command Shift P");
-		expect(screen.getByText("Cmd")).toBeInTheDocument();
-		expect(screen.getByText("Shift")).toBeInTheDocument();
-		expect(screen.getByText("P")).toBeInTheDocument();
+		expect(root.getAttribute("aria-label")).toBe("Command Shift P");
+		expect(screen.getByText("Cmd")).toBeTruthy();
+		expect(screen.getByText("Shift")).toBeTruthy();
+		expect(screen.getByText("P")).toBeTruthy();
 		expect(
 			container.querySelectorAll('span[aria-hidden="true"]').length,
 		).toBe(2);
@@ -72,14 +72,14 @@ describe("KbdComponent", () => {
 			separator: ",",
 		});
 
-		expect(screen.getByText(",")).toBeInTheDocument();
+		expect(screen.getByText(",")).toBeTruthy();
 	});
 
 	it("should give an icon-only keycap an accessible name when icon is provided", async () => {
 		const { container } = await setup({ icon: "command", children: "" });
 
 		const root = container.querySelector("kbd");
-		expect(root).toHaveAttribute("aria-label", "Command");
+		expect(root.getAttribute("aria-label")).toBe("Command");
 		expect(root).toHaveTextContent("⌘");
 	});
 
@@ -87,7 +87,7 @@ describe("KbdComponent", () => {
 		const { container } = await setup({ element: "span", children: "K" });
 
 		expect(container.querySelector("kbd")).toBeNull();
-		expect(screen.getByText("K").closest("span")).toBeInTheDocument();
+		expect(screen.getByText("K").closest("span")).toBeTruthy();
 	});
 
 	it("should remove the shadow and use a muted fill when pressed is true", async () => {
@@ -102,7 +102,7 @@ describe("KbdComponent", () => {
 		await setup({ disabled: true });
 
 		const kbd = screen.getByText("K").closest("kbd");
-		expect(kbd).toHaveAttribute("aria-disabled", "true");
+		expect(kbd.getAttribute("aria-disabled")).toBe("true");
 		expect(kbd?.className).toContain("text-neutral-400");
 		expect(kbd?.className).toContain("shadow-none");
 	});

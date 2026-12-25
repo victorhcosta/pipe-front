@@ -51,16 +51,16 @@ describe("CheckboxComponent", () => {
 		await setup({ label: "Aceito os termos" });
 
 		const checkbox = screen.getByRole("checkbox", { name: /Aceito os termos/ });
-		expect(checkbox).toBeInTheDocument();
-		expect(checkbox).not.toBeChecked();
+		expect(checkbox).toBeTruthy();
+		expect(checkbox.checked).toBe(false);
 	});
 
 	it("should render a checked checkbox when checked is true", async () => {
 		await setup({ label: "Aceito os termos", checked: true });
 
 		expect(
-			screen.getByRole("checkbox", { name: /Aceito os termos/ }),
-		).toBeChecked();
+			screen.getByRole("checkbox", { name: /Aceito os termos/ }).checked,
+		).toBe(true);
 	});
 
 	it("should set the indeterminate property when indeterminate is true", async () => {
@@ -81,21 +81,21 @@ describe("CheckboxComponent", () => {
 
 		expect(
 			screen.getByText("Recrutadores podem ver seu perfil."),
-		).toBeInTheDocument();
+		).toBeTruthy();
 	});
 
 	it("should render the error message when error is provided", async () => {
 		await setup({ label: "Aceito os termos", error: "Obrigatório" });
 
-		expect(screen.getByText("Obrigatório")).toBeInTheDocument();
+		expect(screen.getByText("Obrigatório")).toBeTruthy();
 	});
 
 	it("should disable the checkbox when disabled is true", async () => {
 		await setup({ label: "Aceito os termos", disabled: true });
 
 		expect(
-			screen.getByRole("checkbox", { name: /Aceito os termos/ }),
-		).toBeDisabled();
+			screen.getByRole("checkbox", { name: /Aceito os termos/ }).disabled,
+		).toBe(true);
 	});
 
 	it("should emit the next checked state when the checkbox is clicked", async () => {

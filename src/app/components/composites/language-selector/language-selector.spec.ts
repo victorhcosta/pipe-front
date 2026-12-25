@@ -34,9 +34,9 @@ describe("LanguageSelectorComponent", () => {
 		await setup();
 
 		const trigger = screen.getByRole("button", { name: "Language: English" });
-		expect(trigger).toBeInTheDocument();
-		expect(trigger).toHaveAttribute("aria-haspopup", "listbox");
-		expect(trigger).toHaveAttribute("aria-expanded", "false");
+		expect(trigger).toBeTruthy();
+		expect(trigger.getAttribute("aria-haspopup")).toBe("listbox");
+		expect(trigger.getAttribute("aria-expanded")).toBe("false");
 	});
 
 	it("should render Portuguese label when value is PT", async () => {
@@ -54,12 +54,13 @@ describe("LanguageSelectorComponent", () => {
 
 		await user.click(screen.getByRole("button", { name: "Language: English" }));
 
-		expect(screen.getByRole("listbox", { name: "Language" })).toBeInTheDocument();
+		expect(screen.getByRole("listbox", { name: "Language" })).toBeTruthy();
 		expect(screen.getAllByRole("option")).toHaveLength(2);
-		expect(screen.getByRole("option", { name: "English" })).toHaveAttribute(
-			"aria-selected",
-			"true",
-		);
+		expect(
+			screen
+				.getByRole("option", { name: "English" })
+				.getAttribute("aria-selected"),
+		).toBe("true");
 		expect(openChange).toHaveBeenCalledWith(true);
 	});
 
@@ -71,7 +72,7 @@ describe("LanguageSelectorComponent", () => {
 		await user.click(screen.getByRole("option", { name: "Português (BR)" }));
 
 		expect(valueChange).toHaveBeenCalledWith("PT");
-		expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+		expect(screen.queryByRole("listbox")).toBeNull();
 		expect(
 			screen.getByRole("button", { name: "Language: Português (BR)" }),
 		).toHaveFocus();
@@ -84,7 +85,7 @@ describe("LanguageSelectorComponent", () => {
 
 		await user.keyboard("{Escape}");
 
-		expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+		expect(screen.queryByRole("listbox")).toBeNull();
 		expect(openChange).toHaveBeenCalledWith(false);
 		expect(
 			screen.getByRole("button", { name: "Language: English" }),
@@ -98,8 +99,10 @@ describe("LanguageSelectorComponent", () => {
 		await user.click(screen.getByRole("option", { name: "Português (BR)" }));
 
 		expect(
-			screen.getByText("Language changed to Português (BR)"),
-		).toHaveAttribute("aria-live", "polite");
+			screen
+				.getByText("Language changed to Português (BR)")
+				.getAttribute("aria-live"),
+		).toBe("polite");
 	});
 
 	it("should render the compact trigger dimensions when compact is true", async () => {
