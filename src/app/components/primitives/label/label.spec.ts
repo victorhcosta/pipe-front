@@ -3,7 +3,34 @@ import { signal } from "@angular/core";
 import { render, screen } from "@testing-library/angular";
 
 import { LabelComponent, type LabelSize } from "./label.component";
-import('@testing-library/jest-dom/vitest');
+
+import { expect } from "vitest";
+import {
+  toBeInTheDocument,
+  toBeChecked,
+  toBeDisabled,
+  toHaveAttribute,
+  toBeVisible,
+  toBeEnabled,
+  toContainHTML,
+  toHaveClass,
+  toHaveTextContent,
+  toContainElement,
+} from "./test-matchers";
+
+expect.extend({
+  toBeInTheDocument,
+  toBeChecked,
+  toBeDisabled,
+  toHaveAttribute,
+  toBeVisible,
+  toBeEnabled,
+  toContainHTML,
+  toHaveClass,
+  toHaveTextContent,
+  toContainElement,
+});
+
 
 describe("LabelComponent", () => {
 	async function setup(

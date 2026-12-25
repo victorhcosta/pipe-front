@@ -4,7 +4,34 @@ import { render, screen } from "@testing-library/angular";
 import userEvent from "@testing-library/user-event";
 
 import { LanguageSelectorComponent, type LanguageCode } from "./language-selector.component";
-import('@testing-library/jest-dom/vitest');
+
+import { expect } from "vitest";
+import {
+  toBeInTheDocument,
+  toBeChecked,
+  toBeDisabled,
+  toHaveAttribute,
+  toBeVisible,
+  toBeEnabled,
+  toContainHTML,
+  toHaveClass,
+  toHaveTextContent,
+  toContainElement,
+} from "./test-matchers";
+
+expect.extend({
+  toBeInTheDocument,
+  toBeChecked,
+  toBeDisabled,
+  toHaveAttribute,
+  toBeVisible,
+  toBeEnabled,
+  toContainHTML,
+  toHaveClass,
+  toHaveTextContent,
+  toContainElement,
+});
+
 
 describe("LanguageSelectorComponent", () => {
 	async function setup(
