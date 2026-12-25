@@ -97,6 +97,13 @@ The blank line between each group is required.
 - If a PR requires approval (branch protection rules), the user must approve it manually in the GitHub UI.
 - The agent only opens PRs; the user performs merges.
 
+## Language conventions
+
+- Commit messages, branch names, and pull request titles must always be in English.
+- Use conventional commits (see `@docs/standards/conventional-commits.md`) with English subjects and bodies.
+- Branch prefixes follow `@docs/standards/branching.md` and must be in English (e.g. `feat/`, `fix/`, `chore/`, `docs/`).
+- Code comments and user-facing strings follow the product language (Portuguese-BR); technical documentation is always in English.
+
 ## Standards and Templates
 
 - All conventions under `@docs/standards/` must be respected (branch prefixes, conventional commits, pre-commit hooks, release and tags).
