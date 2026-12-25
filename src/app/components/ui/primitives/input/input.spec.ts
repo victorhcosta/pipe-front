@@ -92,7 +92,10 @@ describe("InputComponent", () => {
 	it("should disable the input when disabled is true", async () => {
 		await setup({ label: "Nome completo", disabled: true });
 
-		expect(screen.getByLabelText("Nome completo").disabled).toBe(true);
+		expect(
+			(screen.getByLabelText("Nome completo") as HTMLInputElement)
+				.disabled,
+		).toBe(true);
 	});
 
 	it("should render the input as readonly when readonly is true", async () => {

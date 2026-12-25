@@ -59,7 +59,10 @@ describe("CheckboxComponent", () => {
 		await setup({ label: "Aceito os termos", checked: true });
 
 		expect(
-			screen.getByRole("checkbox", { name: /Aceito os termos/ }).checked,
+			(
+				screen.getByRole("checkbox", { name: /Aceito os termos/ }) as
+					HTMLInputElement
+			).checked,
 		).toBe(true);
 	});
 
@@ -94,7 +97,10 @@ describe("CheckboxComponent", () => {
 		await setup({ label: "Aceito os termos", disabled: true });
 
 		expect(
-			screen.getByRole("checkbox", { name: /Aceito os termos/ }).disabled,
+			(
+				screen.getByRole("checkbox", { name: /Aceito os termos/ }) as
+					HTMLInputElement
+			).disabled,
 		).toBe(true);
 	});
 
