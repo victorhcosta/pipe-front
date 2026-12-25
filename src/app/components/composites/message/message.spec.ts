@@ -97,7 +97,7 @@ describe("MessageComponent", () => {
 		const { container } = await setup({ state: "selected" });
 
 		const item = container.querySelector("li");
-		expect(item.getAttribute("aria-current")).toBe("true");
+		expect((item as HTMLLIElement).getAttribute("aria-current")).toBe("true");
 	});
 
 	it("should emit onOpen when the row is clicked", async () => {

@@ -99,7 +99,7 @@ describe("BadgeComponent", () => {
 			disabled: true,
 		});
 
-		expect(screen.getByRole("button", { name: "Filtrar" }).disabled).toBe(
+		expect((screen.getByRole("button", { name: "Filtrar" }) as HTMLButtonElement).disabled).toBe(
 			true,
 		);
 	});
@@ -108,7 +108,7 @@ describe("BadgeComponent", () => {
 		const { container } = await setup({ icon: "check", children: "Feito" });
 
 		const icon = container.querySelector("svg");
-		expect(icon.getAttribute("aria-hidden")).toBe("true");
+		expect((icon as SVGElement).getAttribute("aria-hidden")).toBe("true");
 	});
 
 	it("should apply solid danger color classes when type is danger and appearance is solid", async () => {

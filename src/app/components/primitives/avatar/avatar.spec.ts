@@ -89,7 +89,7 @@ describe("AvatarComponent", () => {
 		).toBeTruthy();
 		const dot = container.querySelector('[data-status="online"]');
 		expect(dot).toBeTruthy();
-		expect(dot.getAttribute("aria-hidden")).toBe("true");
+		expect((dot as HTMLElement).getAttribute("aria-hidden")).toBe("true");
 		expect(dot?.className).toContain("bg-success");
 	});
 

@@ -175,8 +175,8 @@ describe("FileUploadComponent", () => {
 	it("should disable the input and trigger when disabled is true", async () => {
 		await setup({ label: "Currículo", disabled: true });
 
-		expect(screen.getByLabelText("Currículo").disabled).toBe(true);
-		expect(screen.getByRole("button", { name: /Currículo/ }).disabled).toBe(
+		expect((screen.getByLabelText("Currículo") as HTMLInputElement).disabled).toBe(true);
+		expect((screen.getByRole("button", { name: /Currículo/ }) as HTMLButtonElement).disabled).toBe(
 			true,
 		);
 	});

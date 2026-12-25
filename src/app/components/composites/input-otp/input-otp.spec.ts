@@ -129,8 +129,8 @@ describe("InputOtpComponent", () => {
 
 		const inputs = screen.getAllByRole("textbox");
 		inputs.forEach((input) => {
-			expect(input.disabled).toBe(true);
-			expect(input.getAttribute("aria-disabled")).toBe("true");
+			expect((input as HTMLInputElement).disabled).toBe(true);
+			expect((input as HTMLInputElement).getAttribute("aria-disabled")).toBe("true");
 		});
 	});
 

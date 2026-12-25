@@ -94,7 +94,7 @@ describe("BeaconComponent", () => {
 		});
 
 		const root = container.querySelector("span");
-		expect(root.getAttribute("aria-hidden")).toBeNull();
+		expect((root as HTMLSpanElement).getAttribute("aria-hidden")).toBeNull();
 		expect(screen.getByText("2 novas notificações")).toBeTruthy();
 	});
 });
