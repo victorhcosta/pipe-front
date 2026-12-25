@@ -3,6 +3,7 @@ import { signal } from "@angular/core";
 import { render, screen } from "@testing-library/angular";
 
 import {
+import '@testing-library/jest-dom/vitest';
 	KbdComponent,
 	type KbdAppearance,
 	type KbdSize,

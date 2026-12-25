@@ -5,6 +5,7 @@ import { fireEvent, render, screen } from "@testing-library/angular";
 import userEvent from "@testing-library/user-event";
 
 import { DialogComponent, type DialogSize, type DialogType } from "./dialog.component";
+import '@testing-library/jest-dom/vitest';
 
 describe("DialogComponent", () => {
 	async function setup(

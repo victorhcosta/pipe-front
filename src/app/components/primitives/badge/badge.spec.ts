@@ -4,6 +4,7 @@ import { render, screen } from "@testing-library/angular";
 import userEvent from "@testing-library/user-event";
 
 import {
+import '@testing-library/jest-dom/vitest';
 	BadgeComponent,
 	type BadgeAppearance,
 	type BadgeSize,

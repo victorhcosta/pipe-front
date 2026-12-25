@@ -3,6 +3,7 @@ import { signal } from "@angular/core";
 import { render, screen } from "@testing-library/angular";
 
 import { LabelComponent, type LabelSize } from "./label.component";
+import '@testing-library/jest-dom/vitest';
 
 describe("LabelComponent", () => {
 	async function setup(
