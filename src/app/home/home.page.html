@@ -14,20 +14,41 @@
 					[attr.aria-current]="'home'"
 					class="transition-colors motion-fast hover:text-foreground"
 				>
-					Dashboard
+					{{ 'home.nav.dashboard' | translate }}
 				</a>
 				<a
 					routerLink="/applications"
 					class="transition-colors motion-fast hover:text-foreground"
 				>
-					Candidaturas
+					{{ 'home.nav.applications' | translate }}
 				</a>
 				<a
 					routerLink="/artifacts"
 					class="transition-colors motion-fast hover:text-foreground"
 				>
-					Artefatos de vaga
+					{{ 'home.nav.artifacts' | translate }}
 				</a>
+
+				<!-- Seletor de idioma -->
+				<div class="flex items-center gap-2">
+					<span class="text-xs text-muted-foreground uppercase tracking-wider">
+						{{ 'common.language' | translate }}
+					</span>
+					@for (lang of supportedLanguages; track lang) {
+						<button
+							type="button"
+							[class]="
+								'text-xs font-medium rounded-md px-2 py-1 transition-colors motion-fast' +
+								(currentLang() === lang
+									? ' bg-primary text-primary-foreground'
+									: ' text-muted-foreground hover:text-foreground')
+							"
+							(click)="setLanguage(lang)"
+						>
+							{{ languageLabels[lang] }}
+						</button>
+					}
+				</div>
 			</nav>
 		</div>
 	</div>
@@ -41,10 +62,10 @@
 			<div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-8">
 				<div>
 					<h2 class="text-2xl font-display font-bold leading-tight">
-						Bem-vindo de volta
+						{{ 'home.hero.title' | translate }}
 					</h2>
 					<p class="text-muted-foreground mt-1">
-						Organize suas candidaturas e prossiga para o próximo passo.
+						{{ 'home.hero.subtitle' | translate }}
 					</p>
 				</div>
 
@@ -67,7 +88,7 @@
 								d="M12 6v6m0 0v6m0-6h6m-6 0H6"
 							/>
 						</svg>
-						Nova candidatura
+						{{ 'home.hero.newApplication' | translate }}
 					</a>
 				</div>
 			</div>
@@ -89,7 +110,7 @@
 								></span>
 								<span
 									class="text-sm font-medium text-foreground"
-									>{{ stat.label }}</span
+									>{{ stat.label | translate }}</span
 								>
 							</div>
 							<span class="text-xs font-medium text-muted-foreground">
@@ -97,7 +118,7 @@
 							</span>
 						</div>
 						<p class="text-xs text-muted-foreground">
-							{{ stat.subtitle }}
+							{{ stat.subtitle | translate }}
 						</p>
 					</div>
 				}
@@ -107,13 +128,15 @@
 		<!-- Lista de candidaturas recentes -->
 		<section class="home-list animate-fade-in-up" style="animation-delay: 200ms">
 			<div class="flex items-center justify-between mb-4">
-				<h3 class="text-lg font-semibold font-display">Candidaturas recentes</h3>
+				<h3 class="text-lg font-semibold font-display">
+					{{ 'home.recent.title' | translate }}
+				</h3>
 				@if (applications().length > 0) {
 					<a
 						routerLink="/applications"
 						class="inline-flex items-center justify-center gap-2 font-medium text-sm bg-transparent text-primary hover:bg-emerald-50 px-3 py-1.5 rounded-md transition-colors motion-fast"
 					>
-						Ver todas
+						{{ 'home.recent.viewAll' | translate }}
 					</a>
 				}
 			</div>
@@ -126,17 +149,16 @@
 						<span class="text-2xl" aria-hidden="true">📄</span>
 					</div>
 					<h3 class="font-semibold text-foreground">
-						Nenhuma candidatura ainda
+						{{ 'home.recent.empty.title' | translate }}
 					</h3>
 					<p class="text-muted-foreground mt-1 max-w-xs">
-						Registre sua primeira vaga para começar a organizar sua
-						busca por emprego.
+						{{ 'home.recent.empty.description' | translate }}
 					</p>
 					<a
 						routerLink="/applications/new"
 						class="inline-flex items-center justify-center gap-2 font-semibold bg-primary text-primary-foreground px-4 py-2.5 rounded-md hover:bg-primary-hover transition-colors motion-fast focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring mt-4"
 					>
-						Registrar primeira candidatura
+						{{ 'home.recent.empty.cta' | translate }}
 					</a>
 				</div>
 			} @else {
@@ -165,7 +187,7 @@
 									[style.backgroundColor]="'var(--' + stateColor(app.state) + ')'"
 									[style.color]="'#ffffff'"
 								>
-									{{ stateLabel(app.state) }}
+									{{ 'home.state.' + app.state | translate }}
 								</span>
 							</div>
 
@@ -203,7 +225,9 @@
 												d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"
 											/>
 										</svg>
-										Próximo: {{ app.nextStep }}
+										{{ 'home.recent.nextStep' | translate }} {{
+											app.nextStep
+										}}
 									</span>
 								</div>
 							}

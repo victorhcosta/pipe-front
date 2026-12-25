@@ -1,5 +1,9 @@
-import { Component, computed, effect, signal } from "@angular/core";
+import { Component, computed, effect, inject, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
+import { TranslatePipe } from "@ngx-translate/core";
+
+import { TranslationService } from "../core/i18n/translation.service";
+import { SUPPORTED_LANGUAGES, LABELS } from "../core/i18n/languages";
 
 export type ApplicationState =
 	| "draft"
@@ -50,11 +54,13 @@ const STATE_COLORS: Record<ApplicationState, string> = {
 
 @Component({
 	selector: "app-home",
-	imports: [RouterLink],
+	imports: [RouterLink, TranslatePipe],
 	templateUrl: "./home.page.html",
 	styleUrl: "./home.page.css",
 })
 export class HomePage {
+	private readonly translation = inject(TranslationService);
+
 	protected readonly applications = signal<Application[]>([
 		{
 			id: "1",
@@ -133,15 +139,14 @@ export class HomePage {
 		() => this.applications().length,
 	);
 
-	protected readonly activeApplications = computed(
-		() =>
-			this.applications().filter(
-				(a) =>
-					a.state !== "archived" &&
-					a.state !== "rejected" &&
-					a.state !== "withdrawn" &&
-					a.state !== "hired",
-			).length,
+	protected readonly activeApplications = computed(() =>
+		this.applications().filter(
+			(a) =>
+				a.state !== "archived" &&
+				a.state !== "rejected" &&
+				a.state !== "withdrawn" &&
+				a.state !== "hired",
+		).length,
 	);
 
 	protected readonly statCards = computed(() => {
@@ -221,4 +226,18 @@ export class HomePage {
 
 	protected readonly trackById = (_index: number, item: Application) =>
 		item.id;
+
+	/** Idiomas suportados para o seletor de idioma. */
+	protected readonly supportedLanguages = SUPPORTED_LANGUAGES;
+
+	/** Label legível de cada idioma. */
+	protected readonly languageLabels = LABELS;
+
+	/** Idioma atualmente ativo (reativo). */
+	protected readonly currentLang = this.translation.currentLang;
+
+	/** Altera o idioma da aplicação. */
+	protected async setLanguage(lang: string): Promise<void> {
+		await this.translation.setLanguage(lang);
+	}
 }

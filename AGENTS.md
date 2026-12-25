@@ -90,6 +90,46 @@ The blank line between each group is required.
 - Prefer the `@Service` decorator over `@Injectable({providedIn: 'root'})` for new singleton services (Angular v22+)
 - Use the `inject()` function instead of constructor injection
 
+## Internationalization (i18n)
+
+The application supports i18n with three languages: **Portuguese (Brazil)** (`pt-BR`), **English** (`en`) and **Spanish** (`es`).
+
+### Library
+
+- Use `@ngx-translate/core` together with `@ngx-translate/http-loader`.
+- Translation resources live in `src/assets/i18n/<lang>.json` (`pt-BR.json`, `en.json`, `es.json`) and are registered as build assets in `angular.json`.
+- Configure the root translation service in `src/app/app.config.ts`:
+  - `provideTranslateService({ lang, fallbackLang, langs })` — default/fallback is `pt-BR`.
+  - `provideTranslateHttpLoader({ prefix: 'assets/i18n/', suffix: '.json' })`.
+  - Add `provideHttpClient(withInterceptors([acceptLanguageInterceptor]))` so every HTTP request carries the `Accept-Language` header with the active language.
+- Initialize the language via an `APP_INITIALIZER` that calls `TranslationService.init()`.
+
+### Language preference persistence
+
+- **Unauthenticated user:** preference stored in `localStorage` only.
+- **Authenticated user:** preference saved in the account profile, with a local cache for fast initialization (read cache first, sync with the profile in the background).
+- **First visit:** detect the browser language (`navigator.language` / `TranslateService.getBrowserLang()`), resolving to one of the supported languages (exact match, then base-language match, e.g. `pt` → `pt-BR`, `en-US` → `en`).
+- **Fallback:** `pt-BR`.
+
+### Dates, numbers and currencies
+
+`ngx-translate` only translates text. It does **not** localize dates, numbers or currencies. For those, use:
+
+- `Intl.DateTimeFormat` for dates/times.
+- `Intl.NumberFormat` for numbers and percentages.
+- `Intl.NumberFormat` with `style: 'currency'` for monetary values.
+- Angular's own localization resources (locale data, `DatePipe`, `DecimalPipe`, `CurrencyPipe`) when the template pipes are used.
+
+Always pass the active language (the `currentLang` signal) to the `Intl` constructors / pipe locale so output follows the selected language.
+
+### Usage in components
+
+- Prefer `inject(TranslationService)` over constructor injection.
+- Read the active language reactively through `TranslationService.currentLang` (a signal).
+- Change language with `await translationService.setLanguage('pt-BR' | 'en' | 'es')`.
+- In templates, use the `translate` pipe: `{{ 'home.nav.dashboard' | translate }}`.
+- Keep `document.documentElement.lang` in sync with the active language (handled by `TranslationService`).
+
 ## Pull Request Reviews
 
 - The agent NEVER auto-approves (approves) Pull Requests, even when acting under the user's account. PR approval is the user's exclusive responsibility.

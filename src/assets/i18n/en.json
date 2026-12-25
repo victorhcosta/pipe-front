@@ -1,0 +1,49 @@
+{
+  "home": {
+    "nav": {
+      "dashboard": "Dashboard",
+      "applications": "Applications",
+      "artifacts": "Job artifacts"
+    },
+    "hero": {
+      "title": "Welcome back",
+      "subtitle": "Organize your applications and move on to the next step.",
+      "newApplication": "New application"
+    },
+    "stats": {
+      "draft": "Drafts",
+      "draftSubtitle": "Not yet sent",
+      "applied": "Applied",
+      "appliedSubtitle": "Sent, awaiting response",
+      "interview": "Interviews",
+      "interviewSubtitle": "Next steps scheduled",
+      "offer": "Offers",
+      "offerSubtitle": "Offers received"
+    },
+    "recent": {
+      "title": "Recent applications",
+      "viewAll": "View all",
+      "empty": {
+        "title": "No applications yet",
+        "description": "Register your first vacancy to start organizing your job search.",
+        "cta": "Register first application"
+      },
+      "nextStep": "Next:"
+    },
+    "state": {
+      "draft": "Draft",
+      "applied": "Applied",
+      "in-review": "In review",
+      "interview": "Interview",
+      "technical-test": "Technical test",
+      "offer": "Offer",
+      "archived": "Archived",
+      "rejected": "Rejected",
+      "withdrawn": "Withdrawn",
+      "hired": "Hired"
+    }
+  },
+  "common": {
+    "language": "Language"
+  }
+}

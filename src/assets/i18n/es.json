@@ -1,0 +1,49 @@
+{
+  "home": {
+    "nav": {
+      "dashboard": "Panel",
+      "applications": "Candidaturas",
+      "artifacts": "Artefactos de la vacante"
+    },
+    "hero": {
+      "title": "Bienvenido de nuevo",
+      "subtitle": "Organiza tus candidaturas y pasa al siguiente paso.",
+      "newApplication": "Nueva candidatura"
+    },
+    "stats": {
+      "draft": "Borradores",
+      "draftSubtitle": "Aún no enviadas",
+      "applied": "Enviadas",
+      "appliedSubtitle": "Enviadas, esperando respuesta",
+      "interview": "Entrevistas",
+      "interviewSubtitle": "Próximos pasos programados",
+      "offer": "Ofertas",
+      "offerSubtitle": "Ofertas recibidas"
+    },
+    "recent": {
+      "title": "Candidaturas recientes",
+      "viewAll": "Ver todas",
+      "empty": {
+        "title": "Aún no hay candidaturas",
+        "description": "Registra tu primera vacante para empezar a organizar tu búsqueda de empleo.",
+        "cta": "Registrar primera candidatura"
+      },
+      "nextStep": "Siguiente:"
+    },
+    "state": {
+      "draft": "Borrador",
+      "applied": "Enviada",
+      "in-review": "En revisión",
+      "interview": "Entrevista",
+      "technical-test": "Prueba técnica",
+      "offer": "Oferta",
+      "archived": "Archivada",
+      "rejected": "Rechazada",
+      "withdrawn": "Retirada",
+      "hired": "Contratado"
+    }
+  },
+  "common": {
+    "language": "Idioma"
+  }
+}
