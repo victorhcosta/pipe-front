@@ -1,4 +1,12 @@
-# Front
+# pipe-front
+
+Front-end of [pipe](https://github.com/victorhcosta/pipe-front), the job application manager. Built with [Angular CLI](https://github.com/angular/angular-cli) version 22.2.5.
+
+## Links
+
+- Front-end repository: https://github.com/victorhcosta/pipe-front
+- Back-end repository: https://github.com/victorhcosta/pipe-back
+- Portuguese (PT-BR) documentation: README.br.md
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.5.
 

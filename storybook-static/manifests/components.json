@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "components": {
+    "ui-button": {
+      "id": "ui-button",
+      "name": "DemoButton",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-button.json#/components/ui-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-button.json#/components/ui-button"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "angular-component-meta",
+    "durationMs": 0
+  }
+}

@@ -1,3 +1,391 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
 
-@import 'tailwindcss';
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+
+/* -------------------------------------------------------------------------- */
+/* Raw design tokens — pipe visual identity                                   */
+/* -------------------------------------------------------------------------- */
+
+@theme static {
+  /* Typography */
+  --font-sans:
+    "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Outfit", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --default-font-family: var(--font-sans);
+  --default-mono-font-family: var(--font-mono);
+
+  /* Emerald — primary */
+  --color-emerald-50: #e8f5f0;
+  --color-emerald-100: #cde9dd;
+  --color-emerald-200: #a7d9c5;
+  --color-emerald-300: #78c4a7;
+  --color-emerald-400: #45a985;
+  --color-emerald-500: #087f5b;
+  --color-emerald-600: #066b4d;
+  --color-emerald-700: #05563f;
+  --color-emerald-800: #064532;
+  --color-emerald-900: #073728;
+  --color-emerald-950: #04251c;
+
+  /* Violet — accent */
+  --color-violet-50: #f2eefc;
+  --color-violet-100: #e5ddfc;
+  --color-violet-200: #cfc1f5;
+  --color-violet-300: #b49bea;
+  --color-violet-400: #9675db;
+  --color-violet-500: #7654c8;
+  --color-violet-600: #6342ae;
+  --color-violet-700: #50358f;
+  --color-violet-800: #402c70;
+  --color-violet-900: #302250;
+  --color-violet-950: #1d1532;
+
+  /* Warm neutral — preserves #FBF8F7 at 50 and #1A130E at 950 */
+  --color-neutral-50: #fbf8f7;
+  --color-neutral-100: #f4efed;
+  --color-neutral-200: #e8e1de;
+  --color-neutral-300: #d4cbc7;
+  --color-neutral-400: #b0a59f;
+  --color-neutral-500: #8c817b;
+  --color-neutral-600: #6c605a;
+  --color-neutral-700: #51463f;
+  --color-neutral-800: #362d27;
+  --color-neutral-900: #241c17;
+  --color-neutral-950: #1a130e;
+
+  /* Functional colors — independent from the brand palette */
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-info: #0284c7;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Semantic theme tokens — light                                              */
+/* -------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  --background: var(--color-neutral-50);
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --foreground: var(--color-neutral-950);
+  --muted: var(--color-neutral-600);
+  --border: var(--color-neutral-200);
+  --border-strong: var(--color-neutral-500);
+
+  --primary: var(--color-emerald-500);
+  --primary-foreground: #ffffff;
+  --primary-hover: var(--color-emerald-600);
+  --primary-active: var(--color-emerald-700);
+  --accent: var(--color-violet-500);
+  --accent-foreground: #ffffff;
+  --accent-hover: var(--color-violet-600);
+  --accent-active: var(--color-violet-700);
+  --ring: var(--color-emerald-600);
+
+  --disabled-surface: var(--color-neutral-100);
+  --disabled-foreground: var(--color-neutral-500);
+  --disabled-border: var(--color-neutral-200);
+
+  /* Functional text shades that meet 4.5:1 on the light surfaces. */
+  --success-text: #15803d;
+  --warning-text: #b45309;
+  --danger-text: #b91c1c;
+  --info-text: #0369a1;
+
+  /* Application states — pair with text/icon labels, never color alone. */
+  --state-draft: var(--color-neutral-600);
+  --state-applied: var(--info-text);
+  --state-in-review: var(--info-text);
+  --state-interview: var(--primary);
+  --state-technical-test: var(--accent);
+  --state-offer: var(--success-text);
+  --state-archived: var(--color-neutral-600);
+  --state-rejected: var(--danger-text);
+  --state-withdrawn: var(--color-neutral-600);
+  --state-hired: var(--success-text);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Semantic theme tokens — dark                                               */
+/* -------------------------------------------------------------------------- */
+
+:root[data-theme="dark"],
+:root.dark {
+  color-scheme: dark;
+
+  --background: var(--color-neutral-950);
+  --surface: var(--color-neutral-900);
+  --surface-raised: var(--color-neutral-800);
+  --foreground: var(--color-neutral-50);
+  --muted: var(--color-neutral-300);
+  --border: var(--color-neutral-800);
+  --border-strong: var(--color-neutral-500);
+
+  --primary: var(--color-emerald-300);
+  --primary-foreground: var(--color-emerald-950);
+  --primary-hover: var(--color-emerald-200);
+  --primary-active: var(--color-emerald-400);
+  --accent: var(--color-violet-300);
+  --accent-foreground: var(--color-violet-950);
+  --accent-hover: var(--color-violet-200);
+  --accent-active: var(--color-violet-400);
+  --ring: var(--color-emerald-300);
+
+  --disabled-surface: var(--color-neutral-800);
+  --disabled-foreground: var(--color-neutral-500);
+  --disabled-border: var(--color-neutral-700);
+
+  --success-text: #4ade80;
+  --warning-text: #fbbf24;
+  --danger-text: #f87171;
+  --info-text: #38bdf8;
+
+  --state-draft: var(--color-neutral-300);
+  --state-applied: var(--info-text);
+  --state-in-review: var(--info-text);
+  --state-interview: var(--primary);
+  --state-technical-test: var(--accent);
+  --state-offer: var(--success-text);
+  --state-archived: var(--color-neutral-300);
+  --state-rejected: var(--danger-text);
+  --state-withdrawn: var(--color-neutral-300);
+  --state-hired: var(--success-text);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --background: var(--color-neutral-950);
+    --surface: var(--color-neutral-900);
+    --surface-raised: var(--color-neutral-800);
+    --foreground: var(--color-neutral-50);
+    --muted: var(--color-neutral-300);
+    --border: var(--color-neutral-800);
+    --border-strong: var(--color-neutral-500);
+
+    --primary: var(--color-emerald-300);
+    --primary-foreground: var(--color-emerald-950);
+    --primary-hover: var(--color-emerald-200);
+    --primary-active: var(--color-emerald-400);
+    --accent: var(--color-violet-300);
+    --accent-foreground: var(--color-violet-950);
+    --accent-hover: var(--color-violet-200);
+    --accent-active: var(--color-violet-400);
+    --ring: var(--color-emerald-300);
+
+    --disabled-surface: var(--color-neutral-800);
+    --disabled-foreground: var(--color-neutral-500);
+    --disabled-border: var(--color-neutral-700);
+
+    --success-text: #4ade80;
+    --warning-text: #fbbf24;
+    --danger-text: #f87171;
+    --info-text: #38bdf8;
+
+    --state-draft: var(--color-neutral-300);
+    --state-applied: var(--info-text);
+    --state-in-review: var(--info-text);
+    --state-interview: var(--primary);
+    --state-technical-test: var(--accent);
+    --state-offer: var(--success-text);
+    --state-archived: var(--color-neutral-300);
+    --state-rejected: var(--danger-text);
+    --state-withdrawn: var(--color-neutral-300);
+    --state-hired: var(--success-text);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Tailwind semantic utilities                                                */
+/* -------------------------------------------------------------------------- */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-active: var(--accent-active);
+  --color-ring: var(--ring);
+
+  --color-disabled-surface: var(--disabled-surface);
+  --color-disabled-foreground: var(--disabled-foreground);
+  --color-disabled-border: var(--disabled-border);
+
+  --color-success-text: var(--success-text);
+  --color-warning-text: var(--warning-text);
+  --color-danger-text: var(--danger-text);
+  --color-info-text: var(--info-text);
+
+  --color-state-draft: var(--state-draft);
+  --color-state-applied: var(--state-applied);
+  --color-state-in-review: var(--state-in-review);
+  --color-state-interview: var(--state-interview);
+  --color-state-technical-test: var(--state-technical-test);
+  --color-state-offer: var(--state-offer);
+  --color-state-archived: var(--state-archived);
+  --color-state-rejected: var(--state-rejected);
+  --color-state-withdrawn: var(--state-withdrawn);
+  --color-state-hired: var(--state-hired);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Base styles                                                                */
+/* -------------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    background-color: var(--background);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    min-height: 100dvh;
+    margin: 0;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  ::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--primary) 24%, transparent);
+    color: var(--foreground);
+  }
+
+  [disabled],
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Micro-interactions and motion                                              */
+/* -------------------------------------------------------------------------- */
+
+@keyframes app-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes app-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes app-slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes app-slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes app-slide-in-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: app-enter 200ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.animate-pop {
+  animation: app-pop 160ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.animate-slide-in-right {
+  animation: app-slide-in-right 250ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.animate-slide-in-left {
+  animation: app-slide-in-left 250ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.animate-slide-in-up {
+  animation: app-slide-in-up 250ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+
+  .animate-enter,
+  .animate-pop,
+  .animate-slide-in-right,
+  .animate-slide-in-left,
+  .animate-slide-in-up {
+    animation: none !important;
+  }
+}
