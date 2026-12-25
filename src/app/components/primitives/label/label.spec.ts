@@ -49,7 +49,7 @@ describe("LabelComponent", () => {
 
 		try {
 			const label = screen.getByText("Email").closest("label");
-			expect(label.getAttribute("for")).toBe("email");
+			expect(label!.getAttribute("for")).toBe("email");
 			expect(screen.getByLabelText("Email")).toBe(input);
 		} finally {
 			input.remove();
@@ -95,7 +95,7 @@ describe("LabelComponent", () => {
 
 		expect(container.querySelector("label")).toBeNull();
 		const span = screen.getByText("Email").closest("span");
-		expect(span.getAttribute("for")).toBeNull();
+		expect(span!.getAttribute("for")).toBeNull();
 	});
 
 	it("should apply the sm text size when size is sm", async () => {

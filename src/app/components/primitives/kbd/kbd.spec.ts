@@ -56,7 +56,7 @@ describe("KbdComponent", () => {
 		});
 
 		const root = container.querySelector("kbd");
-		expect(root.getAttribute("aria-label")).toBe("Command Shift P");
+		expect(root!.getAttribute("aria-label")).toBe("Command Shift P");
 		expect(screen.getByText("Cmd")).toBeTruthy();
 		expect(screen.getByText("Shift")).toBeTruthy();
 		expect(screen.getByText("P")).toBeTruthy();
@@ -79,7 +79,7 @@ describe("KbdComponent", () => {
 		const { container } = await setup({ icon: "command", children: "" });
 
 		const root = container.querySelector("kbd");
-		expect(root.getAttribute("aria-label")).toBe("Command");
+		expect(root!.getAttribute("aria-label")).toBe("Command");
 		expect(root).toHaveTextContent("⌘");
 	});
 
@@ -102,7 +102,7 @@ describe("KbdComponent", () => {
 		await setup({ disabled: true });
 
 		const kbd = screen.getByText("K").closest("kbd");
-		expect(kbd.getAttribute("aria-disabled")).toBe("true");
+		expect(kbd!.getAttribute("aria-disabled")).toBe("true");
 		expect(kbd?.className).toContain("text-neutral-400");
 		expect(kbd?.className).toContain("shadow-none");
 	});

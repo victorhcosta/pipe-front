@@ -52,7 +52,7 @@ describe("CheckboxComponent", () => {
 
 		const checkbox = screen.getByRole("checkbox", { name: /Aceito os termos/ });
 		expect(checkbox).toBeTruthy();
-		expect(checkbox.checked).toBe(false);
+		expect((checkbox as HTMLInputElement).checked).toBe(false);
 	});
 
 	it("should render a checked checkbox when checked is true", async () => {

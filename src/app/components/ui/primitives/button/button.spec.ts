@@ -61,7 +61,7 @@ describe("ButtonComponent", () => {
 	it("should apply disabled attribute when disabled is true", async () => {
 		await setup({ label: "Desativado", disabled: true });
 
-		expect(screen.getByRole("button", { name: "Desativado" }).disabled).toBe(
+		expect((screen.getByRole("button", { name: "Desativado" }) as HTMLButtonElement).disabled).toBe(
 			true,
 		);
 	});
@@ -70,7 +70,7 @@ describe("ButtonComponent", () => {
 		await setup({ label: "Ativado", disabled: false });
 
 		expect(
-			screen.getByRole("button", { name: "Ativado" }).disabled,
+			(screen.getByRole("button", { name: "Ativado" }) as HTMLButtonElement).disabled,
 		).toBe(false);
 	});
 
