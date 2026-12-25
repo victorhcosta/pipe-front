@@ -1,0 +1,49 @@
+{
+  "home": {
+    "nav": {
+      "dashboard": "Dashboard",
+      "applications": "Candidaturas",
+      "artifacts": "Artefatos de vaga"
+    },
+    "hero": {
+      "title": "Bem-vindo de volta",
+      "subtitle": "Organize suas candidaturas e prossiga para o próximo passo.",
+      "newApplication": "Nova candidatura"
+    },
+    "stats": {
+      "draft": "Rascunhos",
+      "draftSubtitle": "Ainda não enviadas",
+      "applied": "Aplicadas",
+      "appliedSubtitle": "Enviadas, aguardando retorno",
+      "interview": "Entrevistas",
+      "interviewSubtitle": "Próximas etapas agendadas",
+      "offer": "Ofertas",
+      "offerSubtitle": "Propostas recebidas"
+    },
+    "recent": {
+      "title": "Candidaturas recentes",
+      "viewAll": "Ver todas",
+      "empty": {
+        "title": "Nenhuma candidatura ainda",
+        "description": "Registre sua primeira vaga para começar a organizar sua busca por emprego.",
+        "cta": "Registrar primeira candidatura"
+      },
+      "nextStep": "Próximo:"
+    },
+    "state": {
+      "draft": "Rascunho",
+      "applied": "Aplicada",
+      "in-review": "Em análise",
+      "interview": "Entrevista",
+      "technical-test": "Teste técnico",
+      "offer": "Oferta",
+      "archived": "Arquivada",
+      "rejected": "Rejeitada",
+      "withdrawn": "Desistiu",
+      "hired": "Contratado"
+    }
+  },
+  "common": {
+    "language": "Idioma"
+  }
+}
