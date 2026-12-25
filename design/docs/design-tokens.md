@@ -1,6 +1,6 @@
-# Design Tokens — pipe
+# Design Tokens — Pipe
 
-Canonical token contract for the pipe visual identity. Every color family runs on a `50`–`950` Tailwind-style scale, built in **OKLCH** for perceptual uniformity (consistent lightness across hues, no muddy mid-tones). The neutral foundation keeps **Tangy White** (`#FBF8F7`) and **Tangy Black** (`#1A130E`).
+Canonical token contract for the Pipe visual identity. Every color family runs on a `50`–`950` Tailwind-style scale, built in **OKLCH** for perceptual uniformity (consistent lightness across hues, no muddy mid-tones). The neutral foundation keeps **Tangy White** (`#FBF8F7`) and **Tangy Black** (`#1A130E`).
 
 ## Color Families
 
@@ -70,7 +70,7 @@ Components should reference these aliases for backgrounds, text, borders, and fo
 
 | Role | Family | Weight | Use |
 |------|--------|--------|-----|
-| `font-logo` | Outfit | 700 | pipe identity and logo only |
+| `font-logo` | Outfit | 700 | Pipe identity and logo only |
 | `font-interface` | IBM Plex Sans | 400 / 500 / 600 / 700 | All interface text |
 | `font-data` | JetBrains Mono | 400 / 500 | Codes, API keys, metadata, data fields |
 

@@ -4,7 +4,7 @@
 
 For a branded action, use `primary-600` in the default state, `primary-700` on hover, `primary-800` on active or pressed, and `neutral-300` with `neutral-500` text when disabled. Use `primary-500` for focus indication (light theme) or `primary-400` (dark theme), not as the default fill.
 
-For accent actions, use `accent-600`, `accent-700`, and `accent-800` using the same state progression. Outline actions use a transparent or neutral surface with an `accent-600` border and text.
+For accent actions, use `accent-600`, `accent-700`, and `accent-800` using the same state progression. Outline, ghost, and link actions use the selected color family for border and label; outline hover fills `<color>-50` and active fills `<color>-100`.
 
 Accent uses `accent-500` for emphasis, `accent-600` for hover, and `accent-700` for active. It must not be the only signal for a destructive or invalid state. Accent always carries dark text (`neutral-950`): `#1A130E` on `accent-500` is 8.97 AAA. When accent must carry text on a light background, use `accent-700` on `accent-100` (4.68 AA). Accent-500 on Tangy White fails (1.98) and is never used for text.
 

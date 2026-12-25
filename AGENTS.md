@@ -1,5 +1,27 @@
 You are an expert in TypeScript, Angular, and scalable web application development. You write functional, maintainable, performant, and accessible code following Angular and TypeScript best practices.
 
+## Documentation Language
+
+- All documentation written for this project must be in English. This includes AGENTS.md, CONTEXT.md, ADRs, and any inline docs. Code comments and user-facing strings follow the product language (Portuguese-BR), but technical documentation is always in English.
+
+## Import Organization
+
+Imports must be separated into three groups, with a blank line between each group:
+
+```ts
+import { Component } from "@angular/core";
+
+import { LucideAngularModule } from "lucide-angular";
+
+import { ButtonComponent } from "../button/button.component";
+```
+
+1. Standard Angular imports
+2. External library imports
+3. Local file imports
+
+The blank line between each group is required.
+
 ## TypeScript Best Practices
 
 - Use strict type checking
@@ -9,7 +31,7 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 ## Angular Best Practices
 
 - Always use standalone components over NgModules
-- Must NOT set `standalone: true` inside Angular decorators. It's the the default in Angular v20+.
+- Must NOT set `standalone: true` inside Angular decorators. It's the default in Angular v20+.
 - Do NOT set `changeDetection: ChangeDetectionStrategy.OnPush` explicitly. `OnPush` is the default in Angular v22+.
 - Use signals for state management
 - Implement lazy loading for feature routes
@@ -36,6 +58,16 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Do NOT use `ngStyle`, use `style` bindings instead.
 - Do NOT import `CommonModule`, import only the directives and pipes the template uses, such as `AsyncPipe` or `DatePipe`.
 - When using external templates/styles, use paths relative to the component TS file.
+- **Prioritize Tailwind classes over generating custom CSS whenever possible.** Only create `.css` files when it is not viable to solve with Tailwind utilities or already-defined design tokens.
+- Components must be created under `src/app/components/` (never under `src/app/ui/` or other locations).
+- When a component exists in Angular Material, implement it as a **wrapper** around the Material component — do not reimplement it from scratch. Wrapper components do not need automated prop tests.
+
+## Testing
+
+- Every component must be generated with a test.
+- Use Testing Library whenever it makes sense.
+- Tests must be written in the format `it('should [result] when [action] [condition]')` or `it("shouldn't [result] when [action] [condition]")` for the negative case. This applies to every single test.
+- Wrapper components around Angular Material do not need automated prop tests.
 
 ## State Management
 

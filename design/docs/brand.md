@@ -1,6 +1,6 @@
-# pipe Brand Manual
+# Pipe Brand Manual
 
-The canonical reference for the pipe visual identity. The Pencil source is `pencil/brand.pen`; its frames mirror this document. Token values live in `design-tokens.md`, state mapping in `color-usage.md`, and the founding decisions in `decisions/0001-design-direction.md` and `decisions/0002-color-system.md`.
+The canonical reference for the Pipe visual identity. The Pencil source is `pencil/mvp.pen`; its frames mirror this document. Token values live in `design-tokens.md`, state mapping in `color-usage.md`, and the founding decisions in `decisions/0001-design-direction.md` and `decisions/0002-color-system.md`.
 
 The manual itself is a paginated booklet, bilingual PT/EN with consecutive pages per section. This document is the text mirror of that booklet and the source of truth for the written contract.
 
@@ -13,14 +13,13 @@ The manual itself is a paginated booklet, bilingual PT/EN with consecutive pages
 5. Voice and tone
 6. Iconography and imagery
 7. Applications
-8. Mascot
-9. Governance
+8. Governance
 
 ## 1. Brand essence
 
-pipe follows a "Career companion" direction: a confident, approachable, and modern companion for the job search that understands technology without being corporate-rigid. The identity supports the user in organizing job applications and using AI to prepare applications — from the CV to the recruiter message.
+Pipe follows a "Career companion" direction: a confident, approachable, and modern companion for the job search that understands technology without being corporate-rigid. The identity supports the user in organizing job applications and using AI to prepare applications — from the CV to the recruiter message.
 
-**Promise.** Applications organized, from the first record to the next step. pipe organizes your job search: where you applied, where each application stands and what to do next.
+**Promise.** Applications organized, from the first record to the next step. Pipe organizes your job search: where you applied, where each application stands and what to do next.
 
 **Personality.**
 
@@ -39,11 +38,11 @@ pipe follows a "Career companion" direction: a confident, approachable, and mode
 3. Private by default — everything starts private; sharing is an explicit decision, controlled item by item.
 4. A clear next step — every application makes clear what is missing, what is ready and what to do next.
 
-**pipe is / pipe is not.** It is a job application manager, a structured application diary and a set of AI artifacts per job. It is not a generic job board, a loose CV editor or a professional social network.
+**Pipe is / Pipe is not.** It is a job application manager, a structured application diary and a set of AI artifacts per job. It is not a generic job board, a loose CV editor or a professional social network.
 
 ## 2. Logo
 
-The mark combines an abstract "path/bridge" symbol — representing the connection between candidate and vacancy — and the "pipe" wordmark. Eight configurations ship; each exists as a horizontal lockup and as an icon.
+The mark combines an abstract "path/bridge" symbol — representing the connection between candidate and vacancy — and the "Pipe" wordmark. Eight configurations ship; each exists as a horizontal lockup and as an icon.
 
 ### Construction
 
@@ -146,7 +145,7 @@ Rules: maximum measure of 65 to 75 characters per line; never more than two text
 
 ## 5. Voice and tone
 
-pipe speaks clearly and practically, like someone helping organize a job search: never corrective and always with the next step in sight.
+Pipe speaks clearly and practically, like someone helping organize a job search: never corrective and always with the next step in sight.
 
 **Principles.**
 
@@ -196,47 +195,10 @@ Three background patterns carry brand pieces; none of them ever sits under text.
 | Pattern | Spec | Use |
 |---------|------|-----|
 | P1 · Path rhythm | Three paths repeated in primary-100 to 400. | Cover backgrounds, merchandise and printed pieces. |
-| P2 · Nexo field | Sparse star-like marks in accent-500 on primary-800. | Covers and social media; in the product only on confirmation screens. |
+| P2 · Star field | Sparse star-like marks in accent-500 on primary-800. | Covers and social media; in the product only on confirmation screens. |
 | P3 · 8 u grid | 8 u grid in neutral-200 on Tangy White. | Technical documents, presentations and product templates. |
 
-## 8. Mascot — Nexo
-
-**Nexo** is the pipe mascot, used as an approved exception to the "documentary photography only" rule, confined to the 404 and 500 error screens. Nexo represents the connection between candidate and vacancy — a friendly, modern presence that reduces user frustration without breaking the mentor tone ("never dramatic", "always pointing to the next step").
-
-The Loading overlay deliberately keeps `logo-icon-dark` (the logo represents the product while it works; the mascot belongs to hard failure moments). Empty and recoverable-error states are text-first and do not use the mascot.
-
-### Anatomy
-
-- Continuous dome head floating above a compact rounded torso, **no neck** (a small area of air visibly separates head and body)
-- Arms and legs detached from the torso, short, smooth, tapered, without hands/fingers/feet details — floating slightly apart from the body
-- Digital face: eyes and mouth rendered as minimal digital display shapes on the head surface (two oval eyes, one small mouth), without screen frame, panel, screws or mechanical detail
-- A small four-pointed star on the chest (the brand's growth star symbol) functioning as a status light — this is the only accent-color element
-
-### Color contract
-
-| Part | Token | Hex |
-|------|-------|-----|
-| Head | `primary-200` | `#A7D9C5` |
-| Body and limbs | `primary-600` | `#066B4D` |
-| Chest star (status light) | `accent-500` | `#7654C8` |
-| Small contrasts (eyes, feet) | `neutral-600` | `#8C817B` |
-| Background | `neutral-50` | `#FBF8F7` |
-| Dark outlines | `primary-900` | `#073728` |
-
-### Style
-
-Modern cartoon with solid outlines and cel shading: solid dark outlines around every shape, flat color fill with one cel-shadow level per form, contemporary cartoon aesthetic, graphic character design, color blocking. Mature, warm and contained — never childish or chaotic. No gradients on flat surfaces; depth via solid outline + single cel-shadow level per form.
-
-### Pose base
-
-Full body, standing, centered, light welcome wave of one arm. Clear silhouette that works small (favicon/app icon scale).
-
-### Variations
-
-- `nexo-404.png`: "perdido"/lost — head slightly tilted, one arm lowered, gentle uncertain smile
-- `nexo-500.png`: "cansado mas resolvido"/tired but resolved — one hand resting on chest, small reassuring smile, head level
-
-## 9. Governance
+## 8. Governance
 
 **Owner.** Product design team. Scope: brand, color, typography, iconography and voice. Review on every design token release. Current version: 2.0.0 (SemVer). The manual is republished on every change with a SemVer bump: major for identity, minor for sections and assets, patch for corrections.
 
@@ -273,4 +235,4 @@ Full body, standing, centered, light welcome wave of one arm. Clear silhouette t
 
 ## Synchronization contract
 
-This document and `pencil/brand.pen` must be updated in the same change. A token value change starts in `pencil/components.lib.pen`, is recorded in `design-tokens.md`, and only then reaches the manual and this document. No Pencil frame may be clipped, and every section here must exist as a frame in the booklet.
+This document and `pencil/mvp.pen` must be updated in the same change. A token value change starts in `pencil/components.lib.pen`, is recorded in `design-tokens.md`, and only then reaches the manual and this document. No Pencil frame may be clipped, and every section here must exist as a frame in the booklet.

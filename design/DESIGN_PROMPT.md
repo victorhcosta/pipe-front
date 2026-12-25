@@ -1,12 +1,12 @@
 # Design Prompt – Foundation & Authentication (MVP)
 
-**Project:** pipe – Career companion platform
+**Project:** Pipe – Career companion platform
 **Target audience:** IT professionals (initial MVP) – with full i18n (Portuguese & English) built-in.
 
 ## Context & Business Goals
 - **Epic:** *Foundation and Authentication* (see `business/sprint-1-clickup-manual-pack.md`).
 - Objective: deliver a secure, user-friendly onboarding & login experience **before** the development sprint starts, so the UI/UX can be handed off to developers as ready-to-implement assets.
-- The design must respect pipe's core domain language (application, job opportunity, application state, CV base, career summary, job artifact, BYOK key, MCP) and **privacy-first** principles.
+- The design must respect Pipe's core domain language (application, job opportunity, application state, CV base, career summary, job artifact, BYOK key, MCP) and **privacy-first** principles.
 
 ## Deliverables (in parallel to business spec)
 1. **User-flow diagrams** for:
@@ -31,7 +31,7 @@
 - **Password policy:** Minimum 6 chars, mixed case, numbers, special characters – show strength meter with at least three levels.
 - **Session UI:** Show a subtle "You'll stay logged in" message on successful login; indicate token-refresh activity with a non-intrusive spinner.
 - **Responsive layout:** Use a single-column layout on mobile, two-column on desktop (form + illustration).
-- **Branding:** Follow the pipe design system in `docs/design-tokens.md`: emerald (`primary`) is primary, violet (`accent`) is the complementary accent color. Use Outfit for the logo, IBM Plex Sans for interface text, and JetBrains Mono for data.
+- **Branding:** Follow the Pipe design system in `docs/design-tokens.md`: emerald (`primary`) is primary, violet (`accent`) is the complementary accent color. Use Outfit for the logo, IBM Plex Sans for interface text, and JetBrains Mono for data.
 
 ## Timeline (pre-sprint)
 | Milestone | Due | Owner |

@@ -1,11 +1,11 @@
 ---
-name: pipe Design System
+name: Pipe Design System
 version: 2.0.0
 description: A design system focused on career companionship, confidence, and growth.
 ---
 
 ## Overview
-pipe is a career companion tool that aims to convey confidence, clarity, and evolution. The aesthetic combines approachable modernity with the energy of human development — never corporate-rigid.
+Pipe is a career companion tool that aims to convey confidence, clarity, and evolution. The aesthetic combines approachable modernity with the energy of human development — never corporate-rigid.
 
 ## Source of Truth
 
@@ -13,7 +13,7 @@ The detailed token contract lives in `docs/design-tokens.md`. Motion, component,
 
 The Pencil source is `pencil/components.lib.pen`. Its documentation frames must mirror the Markdown documents. Any change to a token, property, state, motion rule, or accessibility rule must update both representations in the same change.
 
-The brand identity contract lives in `docs/brand.md`, and its Pencil source is `pencil/brand.pen`. The same synchronization rule applies to both files.
+The brand identity contract lives in `docs/brand.md`, and its Pencil source is `pencil/mvp.pen`. The same synchronization rule applies to both files.
 
 ## Colors
 
@@ -28,7 +28,7 @@ Pencil uses a `mode` theme axis with `light` and `dark` values. Shared surfaces,
 ## Storage Rules
 
 - `pencil/components.lib.pen`: reusable components, visual variants, token variables, and mirrored Pencil documentation.
-- `pencil/brand.pen`: the brand manual booklet, the logo asset board, and the mirrored brand documentation.
+- `pencil/mvp.pen`: the brand manual booklet, the logo asset board, and the mirrored brand documentation.
 - `pencil/scripts/`: Code on Canvas scripts for parameterized or motion-oriented visuals.
 - `docs/`: canonical written tokens, component contracts, motion rules, and accessibility rules.
 - `decisions/`: durable design decisions and rationale.
@@ -67,7 +67,7 @@ A component belongs to exactly one tier, chosen by its role rather than its size
 
 ## Brand Manual
 
-`pencil/brand.pen` holds a paginated booklet, not a component library.
+`pencil/mvp.pen` holds a paginated booklet, not a component library.
 
 - Pages are 1440 × 1024 and are laid out three per row, separated by 80px horizontally and 80px vertically.
 - The booklet is bilingual PT/EN. Every section exists in Portuguese and in English on consecutive pages, with the same section number and the same graphic system.

@@ -32,6 +32,5 @@ The favicon is the symbol alone (path/bridge), without the wordmark, on a transp
 
 ## Other exports
 
-- `brand-manual/brand-manual.pdf` — the brand manual booklet, generated from `pencil/brand.pen`.
-- `mascot/` — Nexo, the mascot for error screens (see `decisions/0004-mascot-nexo.md`).
+- `brand-manual/brand-manual.pdf` — the brand manual booklet, generated from `pencil/mvp.pen`.
 - `header-exploration-alt-*.png` — header exploration directions from the approved Storefront split redesign.

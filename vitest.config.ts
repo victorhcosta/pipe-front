@@ -7,6 +7,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: [
       '.storybook/vitest.setup.ts',
+      './src/test-setup.ts',
       '@testing-library/jest-dom/vitest',
     ],
     include: ['src/**/*.spec.ts'],

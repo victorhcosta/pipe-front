@@ -16,6 +16,12 @@ const config: StorybookConfig = {
   docs: {
     autodocs: 'tag',
   },
+  viteFinal: async (config) => {
+    config.server = config.server || {};
+    config.server.host = '0.0.0.0';
+    config.server.port = 6006;
+    return config;
+  },
 };
 
 export default config;

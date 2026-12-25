@@ -10,7 +10,7 @@ A dimmed overlay reveals the product while a spotlight ring highlights the curre
 - The spotlight ring is a 2px `primary-500` outline with a soft glow, rounded with `radius-md`.
 - The step card sits on `theme-surface` with `radius-lg`, a `theme-border` stroke, and a soft shadow. It contains a 14px/700 title, 13px body at 1.5 line-height, progress dots, and an actions row: Skip on the left, Prev and Next on the right.
 - The active progress dot is a 20x8 `primary-600` pill; inactive dots are 8x8 `neutral-300` circles.
-- Next is the primary Button (`primary-600`); Prev is an outline secondary button (`secondary-600`); Skip is a quiet text action.
+- Next is the primary Button (`color="primary"`); Prev is an outline accent Button (`outline` variant, `color="accent"`, `accent-600` border and label); Skip is a quiet text action.
 
 ## Component variants
 

@@ -1,4 +1,4 @@
-# Design System Master File — pipe
+# Design System Master File — Pipe
 
 > **LOGIC:** When building a specific page, first check `design-system/pages/[page-name].md`.
 > If that file exists, its rules **override** this Master file.
@@ -6,7 +6,7 @@
 
 ---
 
-**Project:** pipe
+**Project:** Pipe
 **Category:** Career companion (product app, Operate mode)
 **Canonical source:** `design/docs/design-tokens.md` (this file mirrors it; when they differ, `design/docs/design-tokens.md` wins)
 
