@@ -1,34 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 
-import { expect } from "vitest";
-import {
-  toBeInTheDocument,
-  toBeChecked,
-  toBeDisabled,
-  toHaveAttribute,
-  toBeVisible,
-  toBeEnabled,
-  toContainHTML,
-  toHaveClass,
-  toHaveTextContent,
-  toContainElement,
-} from "./test-matchers";
-
-expect.extend({
-  toBeInTheDocument,
-  toBeChecked,
-  toBeDisabled,
-  toHaveAttribute,
-  toBeVisible,
-  toBeEnabled,
-  toContainHTML,
-  toHaveClass,
-  toHaveTextContent,
-  toContainElement,
-});
-
-
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({

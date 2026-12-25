@@ -4,34 +4,6 @@ import { fireEvent, render, screen } from "@testing-library/angular";
 
 import { InputOtpComponent } from "./input-otp.component";
 
-import { expect } from "vitest";
-import {
-  toBeInTheDocument,
-  toBeChecked,
-  toBeDisabled,
-  toHaveAttribute,
-  toBeVisible,
-  toBeEnabled,
-  toContainHTML,
-  toHaveClass,
-  toHaveTextContent,
-  toContainElement,
-} from "./test-matchers";
-
-expect.extend({
-  toBeInTheDocument,
-  toBeChecked,
-  toBeDisabled,
-  toHaveAttribute,
-  toBeVisible,
-  toBeEnabled,
-  toContainHTML,
-  toHaveClass,
-  toHaveTextContent,
-  toContainElement,
-});
-
-
 describe("InputOtpComponent", () => {
 	async function setup(
 		props: {

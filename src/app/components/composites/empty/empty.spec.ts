@@ -5,34 +5,6 @@ import userEvent from "@testing-library/user-event";
 
 import { EmptyComponent, type EmptySize } from "./empty.component";
 
-import { expect } from "vitest";
-import {
-  toBeInTheDocument,
-  toBeChecked,
-  toBeDisabled,
-  toHaveAttribute,
-  toBeVisible,
-  toBeEnabled,
-  toContainHTML,
-  toHaveClass,
-  toHaveTextContent,
-  toContainElement,
-} from "./test-matchers";
-
-expect.extend({
-  toBeInTheDocument,
-  toBeChecked,
-  toBeDisabled,
-  toHaveAttribute,
-  toBeVisible,
-  toBeEnabled,
-  toContainHTML,
-  toHaveClass,
-  toHaveTextContent,
-  toContainElement,
-});
-
-
 describe("EmptyComponent", () => {
 	async function setup(
 		props: {

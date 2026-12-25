@@ -4,33 +4,6 @@ import { fireEvent, render, screen } from "@testing-library/angular";
 
 import {
 
-import { expect } from "vitest";
-import {
-  toBeInTheDocument,
-  toBeChecked,
-  toBeDisabled,
-  toHaveAttribute,
-  toBeVisible,
-  toBeEnabled,
-  toContainHTML,
-  toHaveClass,
-  toHaveTextContent,
-  toContainElement,
-} from "./test-matchers";
-
-expect.extend({
-  toBeInTheDocument,
-  toBeChecked,
-  toBeDisabled,
-  toHaveAttribute,
-  toBeVisible,
-  toBeEnabled,
-  toContainHTML,
-  toHaveClass,
-  toHaveTextContent,
-  toContainElement,
-});
-
 	AvatarComponent,
 	type AvatarShape,
 	type AvatarSize,
