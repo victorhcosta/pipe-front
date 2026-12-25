@@ -15,10 +15,10 @@ describe("ComboboxComponent", () => {
 
 	it("should render the combobox input with placeholder when rendered", async () => {
 		const { container } = await setup({"placeholder": "Buscar opção"});
-		expect(container.querySelector("input[placeholder], input")).not.toBeNull();
+		expect(container.querySelector("input[placeholder], input")).toBeTruthy();
 	});
 	it("should render an autocomplete panel when rendered", async () => {
 		const { container } = await setup({});
-		expect(container.querySelector("mat-autocomplete")).not.toBeNull();
+		expect(container.querySelector("mat-autocomplete")).toBeTruthy();
 	});
 });

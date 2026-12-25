@@ -15,10 +15,10 @@ describe("ToggleThemeButtonComponent", () => {
 
 	it("should render the accessible name as aria-label when rendered", async () => {
 		const { container } = await setup({"accessibleName": "Mudar para escuro"});
-		expect(container.querySelector("button[aria-label=\"Mudar para escuro\"]")).not.toBeNull();
+		expect(container.querySelector("button[aria-label=\"Mudar para escuro\"]")).toBeTruthy();
 	});
 	it("should render the segmented group when type is segmented", async () => {
 		const { container } = await setup({"type": "segmented"});
-		expect(container.querySelector("[role=\"radiogroup\"]")).not.toBeNull();
+		expect(container.querySelector("[role=\"radiogroup\"]")).toBeTruthy();
 	});
 });

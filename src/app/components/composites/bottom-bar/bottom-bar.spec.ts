@@ -19,6 +19,6 @@ describe("BottomBarComponent", () => {
 	});
 	it("should render the active item with aria-current when activeIndex is set", async () => {
 		const { container } = await setup({"activeIndex": 1, "items": [{"label": "Início", "icon": "⌂"}, {"label": "Metas", "icon": "◈"}]});
-		expect(container.querySelector("[aria-current=\"page\"]")).not.toBeNull();
+		expect(container.querySelector("[aria-current=\"page\"]")).toBeTruthy();
 	});
 });

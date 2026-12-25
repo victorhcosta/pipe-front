@@ -64,8 +64,8 @@ describe("InputComponent", () => {
 		await setup({ label: "Nome completo" });
 
 		const input = screen.getByLabelText("Nome completo");
-		expect(input).toBeInTheDocument();
-		expect(input).toHaveAttribute("type", "text");
+		expect(input).toBeTruthy();
+		expect((input as HTMLElement).getAttribute("type")).toBe("text");
 	});
 
 	it("should render an input with the provided native type when type is email", async () => {
@@ -77,13 +77,13 @@ describe("InputComponent", () => {
 	it("should render the description text when description is provided", async () => {
 		await setup({ label: "Empresa", description: "Nome da empresa" });
 
-		expect(screen.getByText("Nome da empresa")).toBeInTheDocument();
+		expect(screen.getByText("Nome da empresa")).toBeTruthy();
 	});
 
 	it("should show the error and mark the input invalid when error is provided", async () => {
 		await setup({ label: "E-mail", error: "E-mail inválido" });
 
-		expect(screen.getByText("E-mail inválido")).toBeInTheDocument();
+		expect(screen.getByText("E-mail inválido")).toBeTruthy();
 		expect(screen.getByLabelText("E-mail")).toHaveAttribute(
 			"aria-invalid",
 			"true",
@@ -111,13 +111,13 @@ describe("InputComponent", () => {
 		});
 
 		const input = screen.getByLabelText("Senha");
-		expect(input).toHaveAttribute("type", "password");
+		expect((input as HTMLElement).getAttribute("type")).toBe("password");
 
 		await user.click(screen.getByRole("button", { name: "Mostrar senha" }));
-		expect(input).toHaveAttribute("type", "text");
+		expect((input as HTMLElement).getAttribute("type")).toBe("text");
 		expect(
 			screen.getByRole("button", { name: "Ocultar senha" }),
-		).toBeInTheDocument();
+		).toBeTruthy();
 	});
 
 	it("should emit the typed value when the user types in the input", async () => {

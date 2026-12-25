@@ -35,10 +35,10 @@ describe("LabelComponent", () => {
 		await setup();
 
 		const label = screen.getByText("Email").closest("label");
-		expect(label).toBeInTheDocument();
+		expect(label).toBeTruthy();
 		expect(label?.className).toContain("text-foreground");
-		expect(screen.queryByText("*")).not.toBeInTheDocument();
-		expect(screen.queryByText("(opcional)")).not.toBeInTheDocument();
+		expect(screen.queryByText("*")).toBeNull();
+		expect(screen.queryByText("(opcional)")).toBeNull();
 	});
 
 	it("should associate the label with a control when htmlFor matches its id", async () => {
@@ -49,7 +49,7 @@ describe("LabelComponent", () => {
 
 		try {
 			const label = screen.getByText("Email").closest("label");
-			expect(label).toHaveAttribute("for", "email");
+			expect((label as HTMLElement).getAttribute("for")).toBe("email");
 			expect(screen.getByLabelText("Email")).toBe(input);
 		} finally {
 			input.remove();
@@ -60,14 +60,14 @@ describe("LabelComponent", () => {
 		await setup({ required: true, children: "Senha" });
 
 		const asterisk = screen.getByText("*");
-		expect(asterisk).toHaveAttribute("aria-hidden", "true");
+		expect((asterisk as HTMLElement).getAttribute("aria-hidden")).toBe("true");
 		expect(asterisk.className).toContain("text-danger");
 	});
 
 	it("should render the optional hint when optional is true", async () => {
 		await setup({ optional: true, children: "Telefone" });
 
-		expect(screen.getByText("(opcional)")).toBeInTheDocument();
+		expect(screen.getByText("(opcional)")).toBeTruthy();
 	});
 
 	it("should render an accessible info icon when withInfo is true", async () => {
@@ -75,7 +75,7 @@ describe("LabelComponent", () => {
 
 		expect(
 			screen.getByRole("img", { name: "Mais informações: CPF" }),
-		).toBeInTheDocument();
+		).toBeTruthy();
 	});
 
 	it("should apply muted classes to the label and markers when disabled is true", async () => {
@@ -95,7 +95,7 @@ describe("LabelComponent", () => {
 
 		expect(container.querySelector("label")).toBeNull();
 		const span = screen.getByText("Email").closest("span");
-		expect(span).not.toHaveAttribute("for");
+		expect((span as HTMLElement).getAttribute("for")).toBeNull();
 	});
 
 	it("should apply the sm text size when size is sm", async () => {

@@ -19,6 +19,6 @@ describe("StepsComponent", () => {
 	});
 	it("should render the current step with aria-current when state is current", async () => {
 		const { container } = await setup({"steps": [{"id": "1", "label": "Perfil", "state": "current"}]});
-		expect(container.querySelector("[aria-current=\"step\"]")).not.toBeNull();
+		expect(container.querySelector("[aria-current=\"step\"]")).toBeTruthy();
 	});
 });

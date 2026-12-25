@@ -19,6 +19,6 @@ describe("CardComponent", () => {
 	});
 	it("should render selected state when selected is true", async () => {
 		const { container } = await setup({"selected": true});
-		expect(container.querySelector("[aria-current=\"true\"]")).not.toBeNull();
+		expect(container.querySelector("[aria-current=\"true\"]")).toBeTruthy();
 	});
 });

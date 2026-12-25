@@ -23,6 +23,6 @@ describe("SystemPageTemplateComponent", () => {
 	});
 	it("should render a main landmark when rendered", async () => {
 		const { container } = await setup({});
-		expect(container.querySelector("main")).not.toBeNull();
+		expect(container.querySelector("main")).toBeTruthy();
 	});
 });

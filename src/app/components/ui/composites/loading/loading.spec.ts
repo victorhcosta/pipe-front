@@ -19,6 +19,6 @@ describe("LoadingComponent", () => {
 	});
 	it("should render a progress bar when progress is provided", async () => {
 		const { container } = await setup({"type": "inline", "progress": 50});
-		expect(container.querySelector("mat-progress-bar")).not.toBeNull();
+		expect(container.querySelector("mat-progress-bar")).toBeTruthy();
 	});
 });

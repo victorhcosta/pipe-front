@@ -23,6 +23,6 @@ describe("TableComponent", () => {
 	});
 	it("should render loading skeletons when loading is true", async () => {
 		const { container } = await setup({"loading": true});
-		expect(container.querySelector("[aria-busy=\"true\"]")).not.toBeNull();
+		expect(container.querySelector("[aria-busy=\"true\"]")).toBeTruthy();
 	});
 });

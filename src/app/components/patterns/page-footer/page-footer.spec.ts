@@ -23,6 +23,6 @@ describe("PageFooterComponent", () => {
 	});
 	it("should render a contentinfo landmark when rendered", async () => {
 		const { container } = await setup({});
-		expect(container.querySelector("footer")).not.toBeNull();
+		expect(container.querySelector("footer")).toBeTruthy();
 	});
 });

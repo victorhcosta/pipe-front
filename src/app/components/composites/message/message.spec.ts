@@ -57,12 +57,12 @@ describe("MessageComponent", () => {
 	it("should render sender, role, preview and timestamp when no props are provided", async () => {
 		await setup();
 
-		expect(screen.getByText("Ana Souza")).toBeInTheDocument();
-		expect(screen.getByText("· Mentor(a)")).toBeInTheDocument();
-		expect(screen.getByText("Feedback from the mock interview")).toBeInTheDocument();
+		expect(screen.getByText("Ana Souza")).toBeTruthy();
+		expect(screen.getByText("· Mentor(a)")).toBeTruthy();
+		expect(screen.getByText("Feedback from the mock interview")).toBeTruthy();
 		const time = screen.getByText("14:32");
 		expect(time.tagName.toLowerCase()).toBe("time");
-		expect(time).toHaveAttribute("datetime", "2026-10-14T14:32");
+		expect((time as HTMLElement).getAttribute("datetime")).toBe("2026-10-14T14:32");
 	});
 
 	it("should include unread text in the accessible name when state is unread", async () => {
@@ -70,7 +70,7 @@ describe("MessageComponent", () => {
 
 		expect(
 			screen.getByRole("button", { name: /Ana Souza — mensagem não lida/ }),
-		).toBeInTheDocument();
+		).toBeTruthy();
 	});
 
 	it("shouldn't include unread text in the accessible name when state is read", async () => {
@@ -90,14 +90,14 @@ describe("MessageComponent", () => {
 	it("should render the attachment chip when attachment is true", async () => {
 		await setup({ attachment: true, attachmentName: "portfolio.pdf" });
 
-		expect(screen.getByText("portfolio.pdf")).toBeInTheDocument();
+		expect(screen.getByText("portfolio.pdf")).toBeTruthy();
 	});
 
 	it("should mark the row with aria-current when state is selected", async () => {
 		const { container } = await setup({ state: "selected" });
 
 		const item = container.querySelector("li");
-		expect(item).toHaveAttribute("aria-current", "true");
+		expect((item as HTMLElement).getAttribute("aria-current")).toBe("true");
 	});
 
 	it("should emit onOpen when the row is clicked", async () => {
@@ -129,7 +129,7 @@ describe("MessageComponent", () => {
 			groupingLabel: "Ontem",
 		});
 
-		expect(screen.getByText("Ontem")).toBeInTheDocument();
+		expect(screen.getByText("Ontem")).toBeTruthy();
 		const header = container.querySelector("p");
 		const item = container.querySelector("li");
 		expect(header!.compareDocumentPosition(item!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

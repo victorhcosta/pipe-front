@@ -19,10 +19,10 @@ describe("ProgressComponent", () => {
 	});
 	it("should render a circular spinner when type is circular", async () => {
 		const { container } = await setup({"type": "circular"});
-		expect(container.querySelector("mat-progress-spinner")).not.toBeNull();
+		expect(container.querySelector("mat-progress-spinner")).toBeTruthy();
 	});
 	it("should render an indeterminate bar when indeterminate is true", async () => {
 		const { container } = await setup({"indeterminate": true});
-		expect(container.querySelector("mat-progress-bar[mode=\"indeterminate\"]")).not.toBeNull();
+		expect(container.querySelector("mat-progress-bar[mode=\"indeterminate\"]")).toBeTruthy();
 	});
 });

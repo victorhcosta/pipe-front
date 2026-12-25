@@ -19,7 +19,7 @@ describe("RadioComponent", () => {
 	});
 	it("should render the radio checked when checked is true", async () => {
 		const { container } = await setup({"checked": true, "label": "Opção A"});
-		expect(container.querySelector("input:checked")).not.toBeNull();
+		expect(container.querySelector("input:checked")).toBeTruthy();
 	});
 	it("should render the error message when error is provided", async () => {
 		const { container } = await setup({"error": "Selecione uma opção"});

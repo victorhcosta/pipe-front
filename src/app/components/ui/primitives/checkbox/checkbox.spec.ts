@@ -51,8 +51,8 @@ describe("CheckboxComponent", () => {
 		await setup({ label: "Aceito os termos" });
 
 		const checkbox = screen.getByRole("checkbox", { name: /Aceito os termos/ });
-		expect(checkbox).toBeInTheDocument();
-		expect(checkbox).not.toBeChecked();
+		expect(checkbox).toBeTruthy();
+		expect((checkbox as HTMLInputElement).checked).toBe(false);
 	});
 
 	it("should render a checked checkbox when checked is true", async () => {
@@ -81,13 +81,13 @@ describe("CheckboxComponent", () => {
 
 		expect(
 			screen.getByText("Recrutadores podem ver seu perfil."),
-		).toBeInTheDocument();
+		).toBeTruthy();
 	});
 
 	it("should render the error message when error is provided", async () => {
 		await setup({ label: "Aceito os termos", error: "Obrigatório" });
 
-		expect(screen.getByText("Obrigatório")).toBeInTheDocument();
+		expect(screen.getByText("Obrigatório")).toBeTruthy();
 	});
 
 	it("should disable the checkbox when disabled is true", async () => {

@@ -8,7 +8,6 @@ export default defineConfig({
     setupFiles: [
       '.storybook/vitest.setup.ts',
       '@testing-library/jest-dom/vitest',
-      './src/test-matchers.ts',
     ],
     include: ['src/**/*.spec.ts'],
   },

@@ -72,10 +72,10 @@ describe("FileUploadComponent", () => {
 		await setup();
 
 		const input = screen.getByLabelText("Currículo");
-		expect(input).toHaveAttribute("type", "file");
+		expect((input as HTMLElement).getAttribute("type")).toBe("file");
 		expect(
 			screen.getByRole("button", { name: /Currículo/ }),
-		).toBeInTheDocument();
+		).toBeTruthy();
 	});
 
 	it("should show the selected filename in compact variant when files are chosen", async () => {
@@ -167,7 +167,7 @@ describe("FileUploadComponent", () => {
 		const input = screen.getByLabelText("Currículo");
 		const alert = screen.getByRole("alert");
 
-		expect(input).toHaveAttribute("aria-invalid", "true");
+		expect((input as HTMLElement).getAttribute("aria-invalid")).toBe("true");
 		expect(alert).toHaveTextContent("File must be under 10 MB");
 		expect(input).toHaveAttribute("aria-describedby", alert.id);
 	});
@@ -194,7 +194,7 @@ describe("FileUploadComponent", () => {
 		);
 
 		expect(onFilesChange).toHaveBeenCalledWith([]);
-		expect(screen.queryByText("curriculo.pdf")).not.toBeInTheDocument();
+		expect(screen.queryByText("curriculo.pdf")).toBeNull();
 	});
 
 	it("should render a progressbar and aria-busy when uploading is true", async () => {
@@ -207,10 +207,10 @@ describe("FileUploadComponent", () => {
 		const progressbar = screen.getByRole("progressbar", {
 			name: "Enviando curriculo.pdf",
 		});
-		expect(progressbar).toHaveAttribute("aria-valuenow", "60");
+		expect((progressbar as HTMLElement).getAttribute("aria-valuenow")).toBe("60");
 		expect(
 			document.querySelector('[aria-busy="true"]'),
-		).toBeInTheDocument();
+		).toBeTruthy();
 	});
 
 	it("should highlight the dropzone when a drag is over it", async () => {

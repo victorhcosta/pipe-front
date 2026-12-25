@@ -43,7 +43,7 @@ describe("SkeletonComponent", () => {
 		const { container } = await setup();
 
 		const shape = container.querySelector('div[aria-hidden="true"]');
-		expect(shape).toBeInTheDocument();
+		expect(shape).toBeTruthy();
 		expect(shape?.className).toContain("bg-neutral-200");
 		expect(shape?.className).toContain("rounded-sm");
 		expect(shape?.className).toContain("w-full");
@@ -106,7 +106,7 @@ describe("SkeletonComponent", () => {
 	it("shouldn't render a status region when ariaLabel is empty", async () => {
 		await setup({ ariaLabel: "" });
 
-		expect(screen.queryByRole("status")).not.toBeInTheDocument();
+		expect(screen.queryByRole("status")).toBeNull();
 	});
 
 	it("should render a span when as is span", async () => {
@@ -115,7 +115,7 @@ describe("SkeletonComponent", () => {
 		expect(container.querySelector('div[aria-hidden="true"]')).toBeNull();
 		expect(
 			container.querySelector('span[aria-hidden="true"]'),
-		).toBeInTheDocument();
+		).toBeTruthy();
 	});
 
 	it("should apply a numeric width when width is a number", async () => {

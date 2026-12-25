@@ -19,6 +19,6 @@ describe("BreadcrumbComponent", () => {
 	});
 	it("should render the current item with aria-current when rendered", async () => {
 		const { container } = await setup({"items": [{"label": "Início", "href": "/"}, {"label": "Detalhe"}]});
-		expect(container.querySelector("[aria-current=\"page\"]")).not.toBeNull();
+		expect(container.querySelector("[aria-current=\"page\"]")).toBeTruthy();
 	});
 });

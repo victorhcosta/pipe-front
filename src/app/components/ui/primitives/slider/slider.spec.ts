@@ -19,6 +19,6 @@ describe("SliderComponent", () => {
 	});
 	it("should render a range slider when type is range", async () => {
 		const { container } = await setup({"type": "range"});
-		expect(container.querySelector("input[matSliderStartThumb]")).not.toBeNull();
+		expect(container.querySelector("input[matSliderStartThumb]")).toBeTruthy();
 	});
 });

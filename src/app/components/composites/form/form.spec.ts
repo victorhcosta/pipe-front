@@ -23,6 +23,6 @@ describe("FormComponent", () => {
 	});
 	it("should render a form element when rendered", async () => {
 		const { container } = await setup({});
-		expect(container.querySelector("form")).not.toBeNull();
+		expect(container.querySelector("form")).toBeTruthy();
 	});
 });

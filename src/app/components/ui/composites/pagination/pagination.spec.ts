@@ -19,6 +19,6 @@ describe("PaginationComponent", () => {
 	});
 	it("should render the paginator when rendered", async () => {
 		const { container } = await setup({});
-		expect(container.querySelector("mat-paginator")).not.toBeNull();
+		expect(container.querySelector("mat-paginator")).toBeTruthy();
 	});
 });

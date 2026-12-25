@@ -15,10 +15,10 @@ describe("CalendarComponent", () => {
 
 	it("should render a calendar when rendered", async () => {
 		const { container } = await setup({});
-		expect(container.querySelector("mat-calendar")).not.toBeNull();
+		expect(container.querySelector("mat-calendar")).toBeTruthy();
 	});
 	it("should apply compact padding when size is compact", async () => {
 		const { container } = await setup({"size": "compact"});
-		expect(container.querySelector(".p-2")).not.toBeNull();
+		expect(container.querySelector(".p-2")).toBeTruthy();
 	});
 });

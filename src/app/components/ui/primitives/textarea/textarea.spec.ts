@@ -23,6 +23,6 @@ describe("TextareaComponent", () => {
 	});
 	it("should render a textarea element when rendered", async () => {
 		const { container } = await setup({});
-		expect(container.querySelector("textarea")).not.toBeNull();
+		expect(container.querySelector("textarea")).toBeTruthy();
 	});
 });

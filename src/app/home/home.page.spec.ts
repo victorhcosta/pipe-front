@@ -9,10 +9,10 @@ describe("HomePage", () => {
 
 		expect(
 			screen.getByRole("heading", { name: /Pipe/i }),
-		).toBeInTheDocument();
+		).toBeTruthy();
 		expect(
 			screen.getByRole("heading", { name: /Bem-vindo de volta/i }),
-		).toBeInTheDocument();
+		).toBeTruthy();
 	});
 
 	it("should render the primary CTA to create a new application", async () => {
@@ -20,7 +20,7 @@ describe("HomePage", () => {
 
 		expect(
 			screen.getByRole("button", { name: /Nova candidatura/i }),
-		).toBeInTheDocument();
+		).toBeTruthy();
 	});
 
 	it("should render stat cards with labels and counts", async () => {
@@ -28,16 +28,16 @@ describe("HomePage", () => {
 
 		expect(
 			screen.getByText(/Rascunhos/i),
-		).toBeInTheDocument();
+		).toBeTruthy();
 		expect(
 			screen.getByText(/Aplicadas/i),
-		).toBeInTheDocument();
+		).toBeTruthy();
 		expect(
 			screen.getByText(/Entrevistas/i),
-		).toBeInTheDocument();
+		).toBeTruthy();
 		expect(
 			screen.getByText(/Ofertas/i),
-		).toBeInTheDocument();
+		).toBeTruthy();
 	});
 
 	it("should render recent applications list", async () => {
@@ -45,9 +45,9 @@ describe("HomePage", () => {
 
 		expect(
 			screen.getByRole("heading", { name: /Candidaturas recentes/i }),
-		).toBeInTheDocument();
-		expect(screen.getByText(/TechSolutions/i)).toBeInTheDocument();
-		expect(screen.getByText(/DataFlow/i)).toBeInTheDocument();
+		).toBeTruthy();
+		expect(screen.getByText(/TechSolutions/i)).toBeTruthy();
+		expect(screen.getByText(/DataFlow/i)).toBeTruthy();
 	});
 
 	it("should render empty state when there are no applications", async () => {
@@ -57,15 +57,15 @@ describe("HomePage", () => {
 		// Este teste verifica que a lista existe quando há dados.
 		expect(
 			screen.queryByText(/Nenhuma candidatura ainda/i),
-		).not.toBeInTheDocument();
+		).toBeNull();
 	});
 
 	it("should show application state badges with correct labels", async () => {
 		await render(HomePage);
 
-		expect(screen.getByText(/Entrevista/i)).toBeInTheDocument();
-		expect(screen.getByText(/Aplicada/i)).toBeInTheDocument();
-		expect(screen.getByText(/Em análise/i)).toBeInTheDocument();
+		expect(screen.getByText(/Entrevista/i)).toBeTruthy();
+		expect(screen.getByText(/Aplicada/i)).toBeTruthy();
+		expect(screen.getByText(/Em análise/i)).toBeTruthy();
 	});
 
 	it("shouldn't show empty state heading when applications exist", async () => {
@@ -73,7 +73,7 @@ describe("HomePage", () => {
 
 		expect(
 			screen.queryByRole("heading", { name: /Nenhuma candidatura ainda/i }),
-		).not.toBeInTheDocument();
+		).toBeNull();
 	});
 
 	it("should emit click when the new application button is activated", async () => {
@@ -88,6 +88,6 @@ describe("HomePage", () => {
 
 		// O botão é um link (routerLink), então deve navegar em vez de emitir click.
 		// Verificamos que o elemento é interativo e possui href de rota.
-		expect(button).toHaveAttribute("routerlink", "/applications/new");
+		expect((button as HTMLElement).getAttribute("routerlink")).toBe("/applications/new");
 	});
 });

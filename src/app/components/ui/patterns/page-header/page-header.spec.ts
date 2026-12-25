@@ -23,6 +23,6 @@ describe("PageHeaderComponent", () => {
 	});
 	it("should render a toolbar when rendered", async () => {
 		const { container } = await setup({});
-		expect(container.querySelector("mat-toolbar")).not.toBeNull();
+		expect(container.querySelector("mat-toolbar")).toBeTruthy();
 	});
 });

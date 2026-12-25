@@ -19,10 +19,10 @@ describe("SidebarComponent", () => {
 	});
 	it("should render aria-current on the active section when activeSection is set", async () => {
 		const { container } = await setup({"activeSection": "metas", "sections": [{"id": "metas", "label": "Metas", "icon": "◈"}]});
-		expect(container.querySelector("[aria-current=\"page\"]")).not.toBeNull();
+		expect(container.querySelector("[aria-current=\"page\"]")).toBeTruthy();
 	});
 	it("should render a sidenav container when rendered", async () => {
 		const { container } = await setup({});
-		expect(container.querySelector("mat-sidenav-container")).not.toBeNull();
+		expect(container.querySelector("mat-sidenav-container")).toBeTruthy();
 	});
 });

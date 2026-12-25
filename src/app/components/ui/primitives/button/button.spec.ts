@@ -47,7 +47,7 @@ describe("ButtonComponent", () => {
 	it("should render the button with the default label when no label is provided", async () => {
 		await setup();
 
-		expect(screen.getByRole("button", { name: "Button" })).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: "Button" })).toBeTruthy();
 	});
 
 	it("should render the button with the custom label when label is provided", async () => {
@@ -55,7 +55,7 @@ describe("ButtonComponent", () => {
 
 		expect(
 			screen.getByRole("button", { name: "Salvar perfil" }),
-		).toBeInTheDocument();
+		).toBeTruthy();
 	});
 
 	it("should apply disabled attribute when disabled is true", async () => {

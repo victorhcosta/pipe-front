@@ -19,7 +19,7 @@ describe("SwitchComponent", () => {
 	});
 	it("should render the switch checked when checked is true", async () => {
 		const { container } = await setup({"checked": true, "label": "Notificações"});
-		expect(container.querySelector("button[aria-checked=\"true\"]")).not.toBeNull();
+		expect(container.querySelector("button[aria-checked=\"true\"]")).toBeTruthy();
 	});
 	it("should render the error message when error is provided", async () => {
 		const { container } = await setup({"error": "Obrigatório continuar"});

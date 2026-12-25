@@ -87,10 +87,10 @@ describe("AvatarComponent", () => {
 
 		expect(
 			screen.getByRole("img", { name: "Lucas Pereira, Online" }),
-		).toBeInTheDocument();
+		).toBeTruthy();
 		const dot = container.querySelector('[data-status="online"]');
-		expect(dot).toBeInTheDocument();
-		expect(dot).toHaveAttribute("aria-hidden", "true");
+		expect(dot).toBeTruthy();
+		expect((dot as HTMLElement).getAttribute("aria-hidden")).toBe("true");
 		expect(dot?.className).toContain("bg-success");
 	});
 
@@ -109,7 +109,7 @@ describe("AvatarComponent", () => {
 		});
 
 		const image = screen.getByAltText("Ana Costa");
-		expect(image).toHaveAttribute("src", "https://example.com/ana.png");
+		expect((image as HTMLElement).getAttribute("src")).toBe("https://example.com/ana.png");
 	});
 
 	it("should switch to the fallback and emit onError when the image fails to load", async () => {
@@ -126,10 +126,10 @@ describe("AvatarComponent", () => {
 		fireEvent.error(screen.getByAltText("Ana Costa"));
 
 		expect(onError).toHaveBeenCalledTimes(1);
-		expect(screen.queryByAltText("Ana Costa")).not.toBeInTheDocument();
-		expect(container.querySelector("svg")).toBeInTheDocument();
+		expect(screen.queryByAltText("Ana Costa")).toBeNull();
+		expect(container.querySelector("svg")).toBeTruthy();
 		expect(
 			screen.getByRole("img", { name: "Ana Costa" }),
-		).toBeInTheDocument();
+		).toBeTruthy();
 	});
 });

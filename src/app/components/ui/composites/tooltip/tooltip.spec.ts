@@ -19,6 +19,6 @@ describe("TooltipComponent", () => {
 	});
 	it("should render a button trigger when rendered", async () => {
 		const { container } = await setup({});
-		expect(container.querySelector("button")).not.toBeNull();
+		expect(container.querySelector("button")).toBeTruthy();
 	});
 });

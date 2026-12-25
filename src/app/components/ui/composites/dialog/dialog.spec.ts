@@ -41,7 +41,7 @@ describe("DialogComponent", () => {
 	it("should render nothing when open is false", async () => {
 		await setup({ open: false });
 
-		expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+		expect(screen.queryByRole("dialog")).toBeNull();
 	});
 
 	it("should render a dialog with title and description when open is true", async () => {
@@ -59,7 +59,7 @@ describe("DialogComponent", () => {
 	it("should render an alertdialog when type is alert", async () => {
 		await setup({ open: true, type: "alert", title: "Excluir?" });
 
-		expect(screen.getByRole("alertdialog")).toBeInTheDocument();
+		expect(screen.getByRole("alertdialog")).toBeTruthy();
 	});
 
 	it("should set aria-busy when loading is true", async () => {
@@ -81,7 +81,7 @@ describe("DialogComponent", () => {
 	it("shouldn't render the close button when showClose is false", async () => {
 		await setup({ open: true, title: "Obrigatório", showClose: false });
 
-		expect(screen.queryByRole("button", { name: "Fechar" })).not.toBeInTheDocument();
+		expect(screen.queryByRole("button", { name: "Fechar" })).toBeNull();
 	});
 
 	it("should emit openChange false when Escape is pressed and closeOnEscape is true", async () => {
@@ -111,7 +111,7 @@ describe("DialogComponent", () => {
 		});
 
 		const overlay = container.querySelector<HTMLElement>(".bg-neutral-950\\/50");
-		expect(overlay).not.toBeNull();
+		expect(overlay).toBeTruthy();
 		if (overlay) {
 			fireEvent.click(overlay);
 		}
@@ -128,7 +128,7 @@ describe("DialogComponent", () => {
 		});
 
 		const overlay = container.querySelector<HTMLElement>(".bg-neutral-950\\/50");
-		expect(overlay).not.toBeNull();
+		expect(overlay).toBeTruthy();
 		if (overlay) {
 			fireEvent.click(overlay);
 		}

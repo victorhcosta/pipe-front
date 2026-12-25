@@ -15,10 +15,10 @@ describe("ResizableContainerComponent", () => {
 
 	it("should render a separator when rendered", async () => {
 		const { container } = await setup({});
-		expect(container.querySelector("[role=\"separator\"]")).not.toBeNull();
+		expect(container.querySelector("[role=\"separator\"]")).toBeTruthy();
 	});
 	it("should render vertical orientation when direction is vertical", async () => {
 		const { container } = await setup({"direction": "vertical"});
-		expect(container.querySelector("[aria-orientation=\"horizontal\"]")).not.toBeNull();
+		expect(container.querySelector("[aria-orientation=\"horizontal\"]")).toBeTruthy();
 	});
 });

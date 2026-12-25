@@ -19,6 +19,6 @@ describe("TimelineComponent", () => {
 	});
 	it("should render the active item with aria-current when rendered", async () => {
 		const { container } = await setup({"items": [{"title": "Entrevista", "state": "active"}]});
-		expect(container.querySelector("[aria-current=\"step\"]")).not.toBeNull();
+		expect(container.querySelector("[aria-current=\"step\"]")).toBeTruthy();
 	});
 });

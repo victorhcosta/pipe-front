@@ -41,7 +41,7 @@ describe("EmptyComponent", () => {
 
 		expect(
 			screen.getByRole("heading", { level: 2, name: "Nenhuma candidatura" }),
-		).toBeInTheDocument();
+		).toBeTruthy();
 	});
 
 	it("should render an h3 heading when headingLevel is 3", async () => {
@@ -49,26 +49,26 @@ describe("EmptyComponent", () => {
 
 		expect(
 			screen.getByRole("heading", { level: 3, name: "Seção vazia" }),
-		).toBeInTheDocument();
+		).toBeTruthy();
 	});
 
 	it("should render the description when description is provided", async () => {
 		await setup({ description: "Descrição de apoio" });
 
-		expect(screen.getByText("Descrição de apoio")).toBeInTheDocument();
+		expect(screen.getByText("Descrição de apoio")).toBeTruthy();
 	});
 
 	it("should mark the illustration as decorative when illustration is shown", async () => {
 		const { container } = await setup({ state: "default" });
 
 		const illustration = container.querySelector('[aria-hidden="true"]');
-		expect(illustration).toBeInTheDocument();
+		expect(illustration).toBeTruthy();
 	});
 
 	it("shouldn't render the illustration when state is compact", async () => {
 		const { container } = await setup({ state: "compact" });
 
-		expect(container.querySelector('[aria-hidden="true"]')).not.toBeInTheDocument();
+		expect(container.querySelector('[aria-hidden="true"]')).toBeNull();
 	});
 
 	it("should render a primary button when primaryAction is provided", async () => {
@@ -77,7 +77,7 @@ describe("EmptyComponent", () => {
 			primaryAction: { label: "Explorar vagas" },
 		});
 
-		expect(screen.getByRole("button", { name: "Explorar vagas" })).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: "Explorar vagas" })).toBeTruthy();
 	});
 
 	it("should call primaryAction onClick and emit action when the primary button is clicked", async () => {
@@ -102,8 +102,8 @@ describe("EmptyComponent", () => {
 			secondaryAction: { label: "Busca rápida" },
 		});
 
-		expect(screen.getByRole("button", { name: "Criar filtro" })).toBeInTheDocument();
-		expect(screen.getByRole("button", { name: "Busca rápida" })).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: "Criar filtro" })).toBeTruthy();
+		expect(screen.getByRole("button", { name: "Busca rápida" })).toBeTruthy();
 	});
 
 	it("shouldn't render the secondary button when primaryAction is null", async () => {
@@ -111,6 +111,6 @@ describe("EmptyComponent", () => {
 
 		expect(
 			screen.queryByRole("button", { name: "Busca rápida" }),
-		).not.toBeInTheDocument();
+		).toBeNull();
 	});
 });

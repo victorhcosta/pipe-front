@@ -23,6 +23,6 @@ describe("ToastComponent", () => {
 	});
 	it("should render a status role when rendered", async () => {
 		const { container } = await setup({});
-		expect(container.querySelector("[role=\"status\"]")).not.toBeNull();
+		expect(container.querySelector("[role=\"status\"]")).toBeTruthy();
 	});
 });

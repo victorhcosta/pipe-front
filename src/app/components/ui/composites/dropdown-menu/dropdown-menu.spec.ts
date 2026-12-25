@@ -19,6 +19,6 @@ describe("DropdownMenuComponent", () => {
 	});
 	it("should render a menu panel when rendered", async () => {
 		const { container } = await setup({});
-		expect(container.querySelector("mat-menu")).not.toBeNull();
+		expect(container.querySelector("mat-menu")).toBeTruthy();
 	});
 });

@@ -15,7 +15,7 @@ describe("SeparatorComponent", () => {
 
 	it("should render a decorative separator when rendered", async () => {
 		const { container } = await setup({});
-		expect(container.querySelector("mat-divider")).not.toBeNull();
+		expect(container.querySelector("mat-divider")).toBeTruthy();
 	});
 	it("should render the label when type is labeled", async () => {
 		const { container } = await setup({"type": "labeled", "label": "OU CONTINUE"});

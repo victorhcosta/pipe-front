@@ -19,6 +19,6 @@ describe("ToggleComponent", () => {
 	});
 	it("should render pressed state when pressed is true", async () => {
 		const { container } = await setup({"pressed": true, "label": "Salvo"});
-		expect(container.querySelector("button[aria-pressed=\"true\"]")).not.toBeNull();
+		expect(container.querySelector("button[aria-pressed=\"true\"]")).toBeTruthy();
 	});
 });
