@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
-import * as jestDom from '@testing-library/jest-dom/vitest';
+import('@testing-library/jest-dom/vitest');
 
 describe('App', () => {
   beforeEach(async () => {

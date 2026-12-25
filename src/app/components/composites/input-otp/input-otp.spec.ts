@@ -3,7 +3,7 @@ import { signal } from "@angular/core";
 import { fireEvent, render, screen } from "@testing-library/angular";
 
 import { InputOtpComponent } from "./input-otp.component";
-import * as jestDom from '@testing-library/jest-dom/vitest';
+import('@testing-library/jest-dom/vitest');
 
 describe("InputOtpComponent", () => {
 	async function setup(

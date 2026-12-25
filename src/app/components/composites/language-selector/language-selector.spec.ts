@@ -4,7 +4,7 @@ import { render, screen } from "@testing-library/angular";
 import userEvent from "@testing-library/user-event";
 
 import { LanguageSelectorComponent, type LanguageCode } from "./language-selector.component";
-import * as jestDom from '@testing-library/jest-dom/vitest';
+import('@testing-library/jest-dom/vitest');
 
 describe("LanguageSelectorComponent", () => {
 	async function setup(

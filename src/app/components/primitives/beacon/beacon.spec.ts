@@ -3,7 +3,7 @@ import { signal } from "@angular/core";
 import { render, screen } from "@testing-library/angular";
 
 import {
-import * as jestDom from '@testing-library/jest-dom/vitest';
+import('@testing-library/jest-dom/vitest');
 	BeaconComponent,
 	type BeaconColor,
 	type BeaconSize,

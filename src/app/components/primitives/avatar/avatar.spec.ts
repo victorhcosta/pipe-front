@@ -3,7 +3,7 @@ import { signal } from "@angular/core";
 import { fireEvent, render, screen } from "@testing-library/angular";
 
 import {
-import * as jestDom from '@testing-library/jest-dom/vitest';
+import('@testing-library/jest-dom/vitest');
 	AvatarComponent,
 	type AvatarShape,
 	type AvatarSize,

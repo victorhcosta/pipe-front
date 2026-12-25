@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/angular";
 import userEvent from "@testing-library/user-event";
 
 import { HomePage } from "./home.page";
-import * as jestDom from '@testing-library/jest-dom/vitest';
+import('@testing-library/jest-dom/vitest');
 
 describe("HomePage", () => {
 	it("should render the Pipe brand and welcome heading", async () => {
