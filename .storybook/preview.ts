@@ -1,4 +1,6 @@
-import type { Preview } from '@storybook/angular-vite';
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
+
+import { applicationConfig, type Preview } from '@storybook/angular-vite';
 
 // Carrega os estilos globais da aplicação (Tailwind + design tokens do pipe).
 import '../src/styles.css';
@@ -31,7 +33,11 @@ const preview: Preview = {
       ],
     },
   },
-  decorators: [],
+  decorators: [
+    applicationConfig({
+      providers: [provideNoopAnimations()],
+    }),
+  ],
 };
 
 export default preview;
