@@ -1,0 +1,31 @@
+{
+  "components": {
+    "ui-button": {
+      "id": "ui-button",
+      "name": "DemoButton",
+      "path": "./src/app/ui/button/button.stories.ts",
+      "stories": {
+        "ui-button--primary": {
+          "id": "ui-button--primary",
+          "name": "Primary",
+          "snippet": "import { Component } from '@angular/core';\nimport { DemoButton } from './button.component';\n\n@Component({\n  selector: 'app-demo',\n  imports: [DemoButton],\n  template: `\n    <app-demo-button\n        [label]=\"'Candidatar-se'\"\n        [variant]=\"'primary'\"\n        [disabled]=\"false\"\n        [icon]=\"'ArrowRight'\"\n        (click)=\"click($event)\"\n    />`,\n})\nexport class DemoComponent {\n  click(event: unknown) {}\n}"
+        },
+        "ui-button--outline": {
+          "id": "ui-button--outline",
+          "name": "Outline",
+          "snippet": "import { Component } from '@angular/core';\nimport { DemoButton } from './button.component';\n\n@Component({\n  selector: 'app-demo',\n  imports: [DemoButton],\n  template: `\n    <app-demo-button\n        [label]=\"'Salvar rascunho'\"\n        [variant]=\"'outline'\"\n        [disabled]=\"false\"\n        [icon]=\"'Save'\"\n        (click)=\"click($event)\"\n    />`,\n})\nexport class DemoComponent {\n  click(event: unknown) {}\n}"
+        },
+        "ui-button--disabled": {
+          "id": "ui-button--disabled",
+          "name": "Disabled",
+          "snippet": "import { Component } from '@angular/core';\nimport { DemoButton } from './button.component';\n\n@Component({\n  selector: 'app-demo',\n  imports: [DemoButton],\n  template: `\n    <app-demo-button\n        [label]=\"'Arquivado'\"\n        [variant]=\"'primary'\"\n        [disabled]=\"true\"\n        [icon]=\"'Archive'\"\n        (click)=\"click($event)\"\n    />`,\n})\nexport class DemoComponent {\n  click(event: unknown) {}\n}"
+        },
+        "ui-button--without-icon": {
+          "id": "ui-button--without-icon",
+          "name": "Without Icon",
+          "snippet": "import { Component } from '@angular/core';\nimport { DemoButton } from './button.component';\n\n@Component({\n  selector: 'app-demo',\n  imports: [DemoButton],\n  template: `\n    <app-demo-button\n        [label]=\"'Acessar vaga'\"\n        [variant]=\"'accent'\"\n        [disabled]=\"false\"\n        [icon]=\"null\"\n        (click)=\"click($event)\"\n    />`,\n})\nexport class DemoComponent {\n  click(event: unknown) {}\n}"
+        }
+      }
+    }
+  }
+}
