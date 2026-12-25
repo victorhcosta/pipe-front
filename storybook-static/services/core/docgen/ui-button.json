@@ -1,0 +1,165 @@
+{
+  "components": {
+    "ui-button": {
+      "id": "ui-button",
+      "name": "DemoButton",
+      "path": "./src/app/ui/button/button.stories.ts",
+      "jsDocTags": {},
+      "argTypes": {
+        "classes": {
+          "name": "classes",
+          "type": {
+            "name": "other",
+            "value": "empty-enum"
+          },
+          "table": {
+            "category": "properties",
+            "type": {
+              "summary": "Signal<string>"
+            },
+            "defaultValue": {}
+          }
+        },
+        "iconColor": {
+          "name": "iconColor",
+          "type": {
+            "name": "other",
+            "value": "empty-enum"
+          },
+          "table": {
+            "category": "properties",
+            "type": {
+              "summary": "Signal<string>"
+            },
+            "defaultValue": {}
+          }
+        },
+        "iconSize": {
+          "name": "iconSize",
+          "type": {
+            "name": "other",
+            "value": "empty-enum"
+          },
+          "table": {
+            "category": "properties",
+            "type": {
+              "summary": "Signal<16 | 20>"
+            },
+            "defaultValue": {}
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": false
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": null
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": ""
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "type": {
+            "name": "enum",
+            "value": [
+              "primary",
+              "accent",
+              "outline"
+            ]
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "\"primary\" | \"accent\" | \"outline\""
+            },
+            "defaultValue": {
+              "summary": "primary"
+            }
+          }
+        },
+        "click": {
+          "name": "click",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "action": "click",
+          "table": {
+            "category": "outputs",
+            "type": {
+              "summary": "EventEmitter"
+            },
+            "defaultValue": {}
+          }
+        },
+        "onClick": {
+          "name": "onClick",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "table": {
+            "category": "methods",
+            "type": {
+              "summary": "() => void"
+            },
+            "defaultValue": {}
+          }
+        }
+      },
+      "apiDescription": "## Inputs\n\n```\nexport type DemoButtonInputs = {\n  /** @default false */\n  disabled?: boolean;\n  /** @default null */\n  icon?: string | null;\n  /** @default '' */\n  label?: string;\n  /** @default primary */\n  variant?: \"primary\" | \"accent\" | \"outline\";\n}\n```\n\n## Outputs\n\n```\nexport type DemoButtonOutputs = {\n  click: EventEmitter;\n}\n```",
+      "renderer": "angular",
+      "angularComponentMeta": {
+        "name": "DemoButton",
+        "selector": "app-demo-button",
+        "standalone": true,
+        "inputs": [
+          "disabled",
+          "icon",
+          "label",
+          "variant"
+        ],
+        "outputs": [
+          "click"
+        ],
+        "enums": []
+      }
+    }
+  }
+}

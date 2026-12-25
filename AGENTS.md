@@ -1,5 +1,27 @@
 You are an expert in TypeScript, Angular, and scalable web application development. You write functional, maintainable, performant, and accessible code following Angular and TypeScript best practices.
 
+## Documentation Language
+
+- All documentation written for this project must be in English. This includes AGENTS.md, CONTEXT.md, ADRs, and any inline docs. Code comments and user-facing strings follow the product language (Portuguese-BR), but technical documentation is always in English.
+
+## Import Organization
+
+Imports must be separated into three groups, with a blank line between each group:
+
+```ts
+import { Component } from "@angular/core";
+
+import { LucideAngularModule } from "lucide-angular";
+
+import { ButtonComponent } from "../button/button.component";
+```
+
+1. Standard Angular imports
+2. External library imports
+3. Local file imports
+
+The blank line between each group is required.
+
 ## TypeScript Best Practices
 
 - Use strict type checking
@@ -30,12 +52,22 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Use `computed()` for derived state
 - Use `linkedSignal()` for state derived from multiple reactive sources that must stay synchronized
 - Prefer inline templates for small components
-- Prefer Signal Forms (`@angular/forms/signals`) for new forms. They are stable in Angular v22+ and provide signal-based state, type-safe field access, and schema-based validation
-- When not using Signal Forms, prefer Reactive forms instead of Template-driven ones
-- Do NOT use `ngClass`, use `class` bindings instead
-- Do NOT use `ngStyle`, use `style` bindings instead
-- Do NOT import `CommonModule`, import only the directives and pipes the template uses, such as `AsyncPipe` or `DatePipe`
+- Prefer Signal Forms (`@angular/forms/signals`) for new forms. They are stable in Angular v22+ and provide signal-based state, type-safe field access, and schema-based validation.
+- When not using Signal Forms, prefer Reactive forms over Template-driven ones.
+- Do NOT use `ngClass`, use `class` bindings instead.
+- Do NOT use `ngStyle`, use `style` bindings instead.
+- Do NOT import `CommonModule`, import only the directives and pipes the template uses, such as `AsyncPipe` or `DatePipe`.
 - When using external templates/styles, use paths relative to the component TS file.
+- **Prioritize Tailwind classes over generating custom CSS whenever possible.** Only create `.css` files when it is not viable to solve with Tailwind utilities or already-defined design tokens.
+- Components must be created under `src/app/components/` (never under `src/app/ui/` or other locations).
+- When a component exists in Angular Material, implement it as a **wrapper** around the Material component — do not reimplement it from scratch. Wrapper components do not need automated prop tests.
+
+## Testing
+
+- Every component must be generated with a test.
+- Use Testing Library whenever it makes sense.
+- Tests must be written in the format `it('should [result] when [action] [condition]')` or `it("shouldn't [result] when [action] [condition]")` for the negative case. This applies to every single test.
+- Wrapper components around Angular Material do not need automated prop tests.
 
 ## State Management
 
@@ -49,11 +81,54 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Keep templates simple and avoid complex logic
 - Use native control flow (`@if`, `@for`, `@switch`) instead of `*ngIf`, `*ngFor`, `*ngSwitch`
 - Use the async pipe to handle observables
-- Do not assume globals like (`new Date()`) are available.
+- Do not assume globals like `new Date()` are available.
 
 ## Services
 
 - Design services around a single responsibility
-- Use the `providedIn: 'root'` option for singleton services
+- Use `providedIn: 'root'` for singleton services
 - Prefer the `@Service` decorator over `@Injectable({providedIn: 'root'})` for new singleton services (Angular v22+)
 - Use the `inject()` function instead of constructor injection
+
+## Pull Request Reviews
+
+- The agent NEVER auto-approves (approves) Pull Requests, even when acting under the user's account. PR approval is the user's exclusive responsibility.
+- The agent may open PRs, commit branches, and configure branch protection, but must NOT run `gh pr approve`, `gh pr merge --admin`, or any action that replaces human PR approval.
+- If a PR requires approval (branch protection rules), the user must approve it manually in the GitHub UI.
+- The agent only opens PRs; the user performs merges.
+
+## Language conventions
+
+- Commit messages, branch names, and pull request titles must always be in English.
+- Use conventional commits (see `@docs/standards/conventional-commits.md`) with English subjects and bodies.
+- Branch prefixes follow `@docs/standards/branching.md` and must be in English (e.g. `feat/`, `fix/`, `chore/`, `docs/`).
+- Code comments and user-facing strings follow the product language (Portuguese-BR); technical documentation is always in English.
+
+## Standards and Templates
+
+- All conventions under `@docs/standards/` must be respected (branch prefixes, conventional commits, pre-commit hooks, release and tags).
+- Every PR and issue must use a template from `@.github/ISSUE_TEMPLATE/`.
+- If no appropriate template exists for a PR or issue: notify the user, create a suggested template file, wait for the user to edit it and signal satisfaction, and only then open the PR. Never open a PR without a template.
+
+## Runtime
+
+- CI and local development must use **Node 26**.
+- Package manager is **pnpm 10** (`packageManager: "pnpm@10.13.0"`).
+
+## Branch Prefixes
+
+Follow `@docs/standards/branching.md`. Additional prefix:
+
+- `design/` — branches used purely to handle design matters in Pencil.
+
+## Merge Order
+
+Protected branch flow enforced by workflow:
+
+```
+any branch -> dev -> staging -> prod -> main
+```
+
+- No direct commits to `dev`, `staging`, `prod`, or `main`.
+- Every change starts in a work branch and moves up through pull requests.
+- The agent enforces this via the `Enforce merge order` CI check; the user must not bypass it.
