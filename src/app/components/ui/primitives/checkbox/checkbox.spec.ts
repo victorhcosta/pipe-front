@@ -5,7 +5,7 @@ import { render, screen } from "@testing-library/angular";
 import userEvent from "@testing-library/user-event";
 
 import {
-import '@testing-library/jest-dom/vitest';
+import * as jestDom from '@testing-library/jest-dom/vitest';
 	CheckboxComponent,
 	type CheckboxSize,
 	type CheckboxVariant,

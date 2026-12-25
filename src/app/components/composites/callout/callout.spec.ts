@@ -4,7 +4,7 @@ import { render, screen } from "@testing-library/angular";
 import userEvent from "@testing-library/user-event";
 
 import { CalloutComponent, type CalloutSize, type CalloutType } from "./callout.component";
-import '@testing-library/jest-dom/vitest';
+import * as jestDom from '@testing-library/jest-dom/vitest';
 
 describe("CalloutComponent", () => {
 	async function setup(

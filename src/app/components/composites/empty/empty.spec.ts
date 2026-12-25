@@ -4,7 +4,7 @@ import { render, screen } from "@testing-library/angular";
 import userEvent from "@testing-library/user-event";
 
 import { EmptyComponent, type EmptySize } from "./empty.component";
-import '@testing-library/jest-dom/vitest';
+import * as jestDom from '@testing-library/jest-dom/vitest';
 
 describe("EmptyComponent", () => {
 	async function setup(
