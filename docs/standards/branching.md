@@ -13,6 +13,7 @@ Objective: make branch purpose obvious from its name.
 - `ci/` - CI/CD
 - `build/` - build system
 - `hotfix/` - urgent production fix (avoid whenever possible)
+- `design/` - design matters handled in Pencil
 
 ### Rule for `test/`
 Use `test/` when the change is focused only on automated tests:
